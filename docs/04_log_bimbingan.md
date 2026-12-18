@@ -88,4 +88,4 @@ Lihat tabel kronologi di `docs/00_KONTEKS_DAN_PROGRES.md` Bagian 4. Ringkasnya: 
 
 ## 18 Desember 2026 (malam) — Uji kandidat pembaca lintasan
 - Menanggapi permintaan "solusi bila hasil jelek": diuji empat model pembaca lintasan CLS (selisih orde-1/2; ide dari MOTSR dan V-PVP) dengan aturan yang dikunci lebih dulu (`docs/09`).
-- Hasil: AUROC 0,9948 pada test, tetapi baseline hanya-tampilan (Z0) juga 0,9948 → klaim dicabut. ComGenVid dapat dipisahkan oleh satu frame (≈ 0,995) dan hampir tidak terganggu kompresi. Implikasi besar untuk desain evaluasi (perlu dataset dengan isi dicocokkan atau kontrol tampilan) — bahan bimbingan.
+- Hasil: AUROC 0,9948 pada test, tetapi baseline hanya-tampilan (Z0) juga 0,9948 → klaim dicabut. ComGenVid dapat dipisahkan oleh statistik tampilan CLS (≈ 0,995); uji pasca-hoc eksploratif: satu frame saja 0,990–0,991 (regresi logistik) dan hampir tidak terganggu kompresi. Implikasi besar untuk desain evaluasi (perlu dataset dengan isi dicocokkan atau kontrol tampilan) — bahan bimbingan.
