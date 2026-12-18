@@ -124,3 +124,55 @@ cd eksperimen\restrav_reproduksi
 ..\..\.venv\Scripts\python.exe train_b0.py --h5 D:\Skripsi\data\fitur\comgenvid_asli.h5 --out D:\Skripsi\data\hasil\b0_asli
 ```
 Output (`metrik_per_seed.csv`, `ringkasan.csv`, `prediksi_test.csv`, model per seed) ada di `D:\Skripsi\data\hasil\b0_asli\`.
+
+---
+
+## Run 3 — B0 pada split v2 (18 Des 2026)
+
+**Status: hasil nyata. Menggantikan Run 2 sebagai angka B0 yang dipakai.**
+
+Split v2 = split v1 + kolom `dipakai`: 7 klip MSVD dikeluarkan (durasi < 2,0 s atau FPS < 11,5; aturan fisik, ditetapkan sebelum melihat hasil kompresi). 5.093 video: MSVD 1.693, Sora 1.700, VEO3 1.700. Split antar video tidak berubah dari v1 (diverifikasi).
+
+| Metrik (test, 1.019 video, 5 seed) | Nilai |
+|---|---|
+| AUROC | **0,8351 ± 0,0027** |
+| AUROC MSVD vs Sora | 0,8242 ± 0,0040 |
+| AUROC MSVD vs VEO3 | 0,8460 ± 0,0062 |
+| Balanced accuracy | 0,7531 ± 0,0046 |
+
+`uji_b0.py` pada v2: semua lulus (determinisme 0,8382 = 0,8382; AUROC label diacak 0,5126; bobot kelas 1.528 = 1.528). Skor ensemble 5 seed pada test: AUROC 0,8376 (CI 95% bootstrap 2.000 resampel [0,811; 0,863]; rincian di bawah). Output: `D:\Skripsi\data\hasil\b0_v2\`.
+
+## Run 4 — B0-CLS (varian; 18 Des 2026)
+
+**Status: hasil nyata.** Geometri dan MLP identik; ruang embedding hanya token CLS (384-D) dari array `cls` yang tersimpan (`buat_fitur_cls.py`; CLS tersimpan float16, dihitung float32). Korelasi rata-rata 21 fitur dengan versi CLS+patch: 0,78.
+
+| Metrik (test, 1.019 video, 5 seed) | B0 (CLS+patch) | B0-CLS |
+|---|---|---|
+| AUROC | 0,8351 ± 0,0027 | **0,7760 ± 0,0034** |
+| AUROC MSVD vs Sora | 0,8242 | 0,7445 ± 0,0043 |
+| AUROC MSVD vs VEO3 | 0,8460 | 0,8074 ± 0,0031 |
+| Balanced accuracy | 0,7531 | 0,7022 ± 0,0052 |
+
+Selisih AUROC ±0,06, jauh di atas simpangan baku seed. Konsekuensi: projector berbasis CLS tidak boleh dibandingkan langsung dengan B0; pembanding yang sebanding adalah B0-CLS. Output: `D:\Skripsi\data\hasil\b0cls_v2\`.
+
+## Probe jalan pintas (18 Des 2026, hasil nyata, pada split v1 test)
+
+- **Metadata saja** (GradientBoosting): FPS + durasi + jumlah frame → AUROC **1,000** (semua; MSVD vs Sora; MSVD vs VEO3); resolusi + aspek 0,956; bitrate + ukuran 0,935; semua metadata 1,000.
+- **B0 pada subset terkontrol** (prediksi test rata-rata 5 seed, B0 Run 2, tanpa CI; subset kecil): MSVD 30 fps vs Sora 0,813 (n=549); MSVD 24–25 fps vs VEO3 0,867 (n=423); MSVD landscape vs Sora landscape 0,861 (n=407); MSVD landscape 30 fps vs Sora landscape 0,848 (n=276); MSVD ≥ 700p vs VEO3 0,821 (n=384, real hanya 44).
+- **Frame kembar sisa** (jarak antar-frame terkecil ≈ 0): setelah aturan `dipakai`, 3 MSVD + 2 Sora, **semua di train, 0 di test**. Ketujuh klip yang dikeluarkan semuanya punya frame kembar.
+
+## Uji pipeline re-encode (18 Des 2026, 12 video, CRF 0 dan 20)
+
+- Tanpa `-copyts`: 3 dari 4 klip MSVD bergeser (median selisih fitur 3–7%) karena `start_time` ≠ 0. Dengan `-copyts`: 10/12 identik persis di CRF 0; 2 klip MSVD (59,94 fps VFR) bergeser satu dari 24 frame (selisih waktu ±0,7 ms; target jatuh di batas frame). Detail dan aturan rujukan: `docs/07` Perubahan 1–3.
+- Waktu: encode ±1,9 s/video (3 worker × 3 thread), ekstraksi 0,77–1,69 s/video.
+
+## Run 5+ — Pilot H1 (sedang berjalan, 18 Des 2026)
+
+Aturan keputusan: `docs/07`. Hasil menyusul di sini setelah `eval_h1.py` dijalankan.
+
+## Probe tambahan 18 Des 2026 (hasil nyata, split v2 test, source)
+
+- **Arah curvature (berlawanan dengan premis paper):** `mu_t` real 100,05° vs AI 94,14°, gap real − AI +5,91° (CI 95% [+4,91; +6,92], 2.000 resampel). `var_t` real 47,8 vs AI 43,5. Median `mu_d` per sumber: MSVD 267,7; Sora 240,3; VEO3 173,1 (real lebih tinggi). Penjelasan = hipotesis belum diuji; lihat `docs/07` Perubahan 5.
+- **AUROC fitur tunggal (positif = AI; AI bernilai lebih rendah):** `mx_t` 0,712; `mu_t` 0,706; `var_d` 0,701; `th1` 0,700; `mn_d` MSVD vs Sora 0,497 dan MSVD vs VEO3 0,573. Tidak ada jalan pintas satu fitur (bandingkan MLP 0,835).
+
+**Source dengan 2.000 resampel bootstrap** (ensemble 5 seed, 1.019 video test, resampel per kelompok di dalam sumber; `eval_h1.py`, seed acak 12345): AUROC **0,8376 [0,8109; 0,8632]**; MSVD vs Sora 0,8268 [0,7937; 0,8596]; MSVD vs VEO3 0,8483 [0,8165; 0,8758]; gap `mu_t` real − AI +5,91° [+4,91; +6,92]. Setengah lebar CI ±0,026, jadi selisih di bawah ±0,03 AUROC antar kondisi sulit dibedakan dari derau pada n ini (dasar δ = 0,03 di `docs/07`).

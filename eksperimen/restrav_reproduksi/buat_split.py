@@ -62,7 +62,7 @@ def bagi(groups_sizes, rng):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=r"D:\Skripsi\data\comgenvid")
-    ap.add_argument("--out", default=str(Path(__file__).parent / "split" / "comgenvid_split_v1.csv"))
+    ap.add_argument("--out", default=str(Path(__file__).parent / "split" / "comgenvid_split_v2.csv"))
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--tanpa-grup", action="store_true", help="setiap klip = grupnya sendiri (diagnostik)")
     args = ap.parse_args()
@@ -73,7 +73,14 @@ def main():
         "source_model": [r["source_model"] for r in rows],
         "label": [1 if r["source_model"] == "MSVD" else 0 for r in rows],
         "group": [r["file_name"] if args.tanpa_grup else kunci_grup(r) for r in rows],
+        "fps": [float(r["fps"]) for r in rows],
+        "durasi": [float(r["duration_seconds"]) for r in rows],
     })
+    # Aturan kelayakan sampling ReStraV (fisik, ditetapkan sebelum melihat hasil kompresi):
+    #  - durasi < 2,0 s  : jendela 2 detik tidak penuh
+    #  - FPS < 11,5      : 24 frame dalam 2 s (selang 2/23 s) pasti memuat frame berulang
+    df["dipakai"] = ~((df.durasi < 2.0) | (df.fps < 11.5))
+    df = df.drop(columns=["fps", "durasi"])
     assert df.file_name.is_unique
 
     rng = random.Random(args.seed)

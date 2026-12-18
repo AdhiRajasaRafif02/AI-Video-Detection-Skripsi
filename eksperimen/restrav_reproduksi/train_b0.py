@@ -62,6 +62,8 @@ def baca_fitur(h5_path, split_df):
         raise ValueError(f"{len(d) - len(m)} video di {h5_path} tidak ada di split")
     if (m.label_h5 != m.label).any():
         raise ValueError("label di HDF5 tidak cocok dengan label di split")
+    if "dipakai" in m.columns:  # split v2: buang video yang tidak layak disampling ReStraV
+        m = m[m.dipakai.astype(bool)]
     if not np.isfinite(X).all():
         raise ValueError("ada NaN/inf di fitur")
     return X[m.i.values], m.drop(columns=["i", "label_h5"]).reset_index(drop=True)
@@ -129,7 +131,7 @@ def latih(Xtr, ytr, seed, device, epochs=10, batch=32, lr=1e-3):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--h5", required=True, help="fitur untuk training (dan evaluasi kondisi yang sama)")
-    ap.add_argument("--split", default=str(HERE / "split" / "comgenvid_split_v1.csv"))
+    ap.add_argument("--split", default=str(HERE / "split" / "comgenvid_split_v2.csv"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--eval", nargs="*", default=[], help="NAMA=path.h5, kondisi lain untuk evaluasi")

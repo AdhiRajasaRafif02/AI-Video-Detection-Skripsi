@@ -4,6 +4,23 @@ Format setiap entri: tanggal, sumber, apa yang terjadi, status. Entri terbaru di
 
 ---
 
+## 18 Desember 2026 — Sesi Claude Code: aturan kerja dan telaah kesiapan seminar
+
+- **Keputusan mahasiswa:** model kerja = Sonnet high, dengan advisor (Opus) dikonsultasikan di setiap prompt (dicatat di CLAUDE.md aturan 7). Tabel model/effort lama digantikan.
+- Mahasiswa menyatakan **belum ada perkembangan sejak 22 Nov** (tidak ada bimbingan baru yang dilaporkan, tidak ada persetujuan dosen). Rencana: menulis Bab 1–3 di chat lain, dan brainstorming kesiapan seminar proposal di sini, dengan telaah yang kritis seperti dosen/penguji.
+- Dibuat `docs/06_kesiapan_seminar_proposal_2026-12-18.md` (draf): lubang desain B1–B10, inkonsistensi dokumen, komponen seminar, 6 pertanyaan terbuka. **Usulan asisten, belum didiskusikan dengan dosen.**
+- Catatan: angka paper ReStraV Tabel 1 (MLP, VidProM): akurasi 94,17%, AUROC 98,63%; abstrak pada teks yang sama menulis akurasi 97,17% (tidak cocok, perlu dicek di PDF).
+- **Jawaban mahasiswa atas 6 pertanyaan (docs/06 E):** (1) tanggal seminar belum diberi tahu, kemungkinan akhir tahun/awal Januari, jadi secepat mungkin; (2) panduan prodi ada (zip `Seminar_proposal_rafif`: pedoman UI 2025, template TA, contoh proposal Teknik Komputer FTUI); (3) bimbingan berikutnya rencananya hari ini, paling lambat minggu depan; (4) penguji menurut mahasiswa hanya Dr. Eng. Mia Rizkinia, S.T., M.T.; (5) dataset dari ComGenVid, terbuka menambah kalau masuk akal; Sora ber-watermark boleh dipakai atau diabaikan; klip MSVD bermasalah ditanyakan; (6) hanya GTX 1650 4 GB, bersedia sewa GPU moderat bila perlu.
+- **Hasil nyata (18 Des):** B0 pada split v2 (7 klip MSVD dikeluarkan) AUROC 0,8351 ± 0,0027; B0-CLS 0,7760 ± 0,0034; probe metadata AUROC 1,000; B0 0,81–0,87 pada subset FPS/resolusi dicocokkan; semua 7 klip yang dikeluarkan memang punya frame kembar, sisa 5 klip kembar hanya di train. Rincian: `eksperimen/restrav_reproduksi/HASIL.md` Run 3–4.
+- **Pipeline re-encode diuji:** tanpa `-copyts` klip MSVD ber-`start_time` ≠ 0 bergeser; dengan `-copyts` 10/12 identik di CRF 0. CRF 0 dijalankan di seluruh test sebagai kontrol.
+- **Pra-registrasi pilot H1** ditulis sebelum hasil kompresi: `docs/07` (aturan keputusan, perubahan, rencana cadangan per hasil). **Pilot dimulai 18 Des ±10.48**, urutan CRF 0, 40, 20, 30, 10, split test; hasil belum ada saat entri ini ditulis.
+- **Dibaca dari teks (alphaXiv):** Cakiroglu dkk. (2606.31004v2), MTOR (2610.06378v1), ReStraV v4 (2507.00583v4). Michels dkk. (arXiv 2607.00948v2) ditemukan lewat daftar pustaka Cakiroglu dan dibaca. **Temuan nyata:** mean curvature real 100,05° > AI 94,14° di source (berlawanan dengan premis paper; `docs/07` Perubahan 5). Probe fitur tunggal: terbaik 0,712 (tidak ada jalan pintas satu fitur). Angka paper difinalkan di `docs/08` §5.
+- **Peringatan kepatuhan AI (pedoman UI 2025):** prosa Bab 1–3 harus ditulis mahasiswa sendiri; dilarang mengunggah manuskrip belum terbit ke platform AI berbobot tertutup; wajib pernyataan penggunaan AI (CLAUDE.md aturan 9, `docs/08` §10). Aturan prodi Teknik Komputer FTUI belum diketahui; perlu ditanyakan.
+- **Klarifikasi mahasiswa (18 Des, sore):** pembimbing sendiri yang meminta/mengizinkan bantuan AI dan aturan terbaru Teknik Komputer FTUI dari dosen tidak membatasinya; syaratnya mahasiswa memahami isinya. Dicatat di CLAUDE.md aturan 9 (status: pernyataan mahasiswa). Commit dilakukan sebelum H1 selesai atas permintaan mahasiswa; commit berikutnya setelah hasil H1.
+- Dibuat `docs/08` (jawaban telaah, cakupan inti, desain projector, bahan bimbingan). **Semua usulan di dalamnya belum disetujui dosen.**
+
+---
+
 ## 22 November 2026 — Sesi Claude Code: setup ReStraV dan dataset
 
 - **Keputusan mahasiswa:** mulai eksperimen baseline (real vs AI, tanpa projector, tanpa kompresi tambahan) sambil menunggu persetujuan projector.

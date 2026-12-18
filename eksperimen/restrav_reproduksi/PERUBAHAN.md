@@ -31,6 +31,10 @@
 3. **Label:** 1 = real, 0 = fake (mengikuti upstream). Probabilitas keluaran = P(real).
 4. **Dataset ComGenVid punya perbedaan sistematis antar kelas** (bitrate, FPS, resolusi, 29 video Sora ber-watermark). Hasil pada video "asli" bisa memanfaatkan jalan pintas itu. Lihat `docs/04_log_bimbingan.md` entri 22 Nov 2026.
 
+## Jebakan Git: `upstream/DATA/` terabaikan
+
+`.gitignore` di root repo berisi aturan `data/`. Windows tidak membedakan huruf besar-kecil, sehingga folder `upstream/DATA/` ikut terabaikan. Dua skrip di dalamnya sudah di-commit dengan `git add -f`. File baru di folder itu juga harus di-add dengan `-f`, kalau tidak akan hilang tanpa peringatan.
+
 ## Cara menjalankan
 
 ```powershell
@@ -52,3 +56,12 @@ Output fitur dan model disimpan di `D:\Skripsi\data\` (di luar repo, tidak di-co
 - Decoder: untuk 14 video (4 per sumber + 2 video berdurasi < 2 detik), frame hasil seek identik piksel-demi-piksel dengan decode penuh tanpa seek. Ini memastikan seek benar, **bukan** bukti identik dengan torchcodec.
 - `train_lokal.py` berjalan sampai selesai pada 30 video uji. Angka performanya (10 video test) tidak bermakna dan tidak boleh dikutip.
 - Ekstraksi penuh 5.100 video dan reproduksi apa adanya: lihat `HASIL.md` (Run 1).
+
+
+## Tambahan 18 Des 2026 (setelah push `ebd1904`)
+
+- `split/comgenvid_split_v2.csv`: split v1 + kolom `dipakai`. 7 klip MSVD (durasi < 2,0 s atau FPS < 11,5) dikeluarkan; `buat_split.py`, `train_b0.py`, `uji_b0.py` default ke v2. Dasar aturan: paper ReStraV arXiv v4 hlm. 5 (cocok untuk video ≈ 2–5 s, 12–30 FPS) dan 23/2 = 11,5.
+- `reencode.py` (libx264 preset medium, yuv420p, tanpa audio, resolusi dan FPS asli; **`-copyts` wajib** karena `start_time` ≠ 0 pada sebagian klip MSVD menggeser frame yang dipilih sampler berbasis waktu).
+- `jalankan_pilot_h1.py` (encode dan ekstraksi tumpang-tindih), `eval_h1.py` (bootstrap berpasangan, aturan `docs/07`), `buat_fitur_cls.py` (varian B0-CLS dari array `cls`).
+- Teks paper (arXiv v4, hlm. 5) menulis z ∈ R^75.648 dengan "384 CLS + 196 patch (16×16 pada 224×224)"; tidak konsisten secara internal (16×16 = 256 patch, bukan 196). Kode resmi menghasilkan 98.688-D (257×384). Lokasi sudah terverifikasi; tanda `[cek PDF]` untuk butir ini dicabut.
+- `pypdf` terpasang di `.venv` untuk membaca pedoman PDF (tidak dimasukkan ke `requirements_lokal.txt`).

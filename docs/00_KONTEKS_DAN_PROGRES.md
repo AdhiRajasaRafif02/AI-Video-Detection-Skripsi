@@ -427,6 +427,13 @@ Wang dkk. (2026). ReStraV sebagai baseline pada 12 gangguan termasuk H.264 QP 23
 - Dosen telah menyetujui judul, metode, hipotesis, CRF final, dataset, ukuran sampel, atau jadwal.
 - Ketersediaan GPU, kapasitas storage, deadline, format kampus, dan target kelulusan.
 
+### Pembaruan 18 Desember 2026 (tambahan, tidak menghapus jejak lama)
+
+- **Direvisi:** baseline B0 yang dipakai kini split v2 (7 klip MSVD dikeluarkan): AUROC 0,8351 ± 0,0027. B0-CLS 0,7760 ± 0,0034. Rincian dan probe jalan pintas: `eksperimen/restrav_reproduksi/HASIL.md` Run 3–4.
+- **Baru:** pra-registrasi dan rencana cadangan pilot H1 (`docs/07`); jawaban atas telaah kesiapan seminar, cakupan inti yang lebih ringan, desain projector bertingkat (termasuk pembanding klasik bentuk-tertutup), dan angka paper ReStraV difinalkan (`docs/08`). Rencana awal "B0–P4 penuh" digantikan usulan cakupan inti (belum disetujui dosen).
+- **Perubahan angka yang dikutip:** "split 70/15/15" di bagian lama dokumen ini diganti split tetap 60/20/20 berkelompok; ReStraV paper Tabel 1: Acc 94,17 / AUROC 98,63 (hlm. 6, arXiv v4), abstrak menulis akurasi 97,17.
+- **Belum diketahui:** hasil pilot H1 (berjalan), tanggal seminar, aturan AI prodi, status penguji, keberadaan Michels dkk. 2026.
+
 ## 12. Risiko dan keputusan yang perlu dibahas dengan pembimbing
 
 1. **Kontribusi yang diterima:** apakah dosen menerima projector konsisten-kompresi (P3) sebagai kontribusi, dan hipotesis H1–H3?

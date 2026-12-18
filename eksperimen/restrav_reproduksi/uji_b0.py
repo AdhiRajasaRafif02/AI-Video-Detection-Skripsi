@@ -24,7 +24,7 @@ def cek(nama, kondisi, info=""):
     print(f"[{'LULUS' if kondisi else 'GAGAL'}] {nama} {info}")
 
 
-split = pd.read_csv(HERE / "split" / "comgenvid_split_v1.csv")
+split = pd.read_csv(HERE / "split" / "comgenvid_split_v2.csv")
 acak = pd.read_csv(HERE / "split" / "comgenvid_split_acak_v1.csv")
 
 # 1. split
