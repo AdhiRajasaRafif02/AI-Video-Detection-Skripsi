@@ -119,6 +119,7 @@ def main():
     ap.add_argument("--meta", default=r"D:\Skripsi\data\deceptiv\metadata_video.csv")
     ap.add_argument("--out", required=True)
     ap.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--fusi", action="store_true", help="tambah M6 (CLS frame + 21 fitur) dan M7 (idem, fitur diacak); docs/11")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -148,6 +149,20 @@ def main():
         P[nama], per_seed[nama] = mlp_skor_ai(X[key], d, a.device)
         print(f"{nama} selesai")
 
+    if a.fusi:
+        for nama, kunci in [("M6_fusi", "b0"), ("M7_fusi_acak", "b0_acak")]:
+            Xc = np.hstack([X["frame_tengah"], X[kunci]])
+            sc2 = StandardScaler().fit(Xc[tr])
+            Xn2 = sc2.transform(Xc)
+            best = None
+            for C in [0.001, 0.01, 0.1, 1.0]:
+                lr = LogisticRegression(C=C, max_iter=3000).fit(Xn2[tr], d.ai.values[tr])
+                v = roc_auc_score(d.ai.values[va], lr.predict_proba(Xn2[va])[:, 1])
+                if best is None or v > best[0]:
+                    best = (v, C, lr)
+            P[nama] = best[2].predict_proba(Xn2)[:, 1]
+            print(f"{nama}: C={best[1]} AUROC val={best[0]:.4f}")
+
     baris = []
     for m, p in P.items():
         for s, gens in TEST_SET.items():
@@ -159,6 +174,8 @@ def main():
     hasil = pd.DataFrame(baris)
     selisih = [("M2_B0", "M1_satu_frame"), ("M2_B0", "M3_B0_acak"), ("M4_B0CLS", "M5_B0CLS_acak"),
                ("M2_B0", "M4_B0CLS")]
+    if a.fusi:
+        selisih += [("M6_fusi", "M1_satu_frame"), ("M6_fusi", "M7_fusi_acak"), ("M6_fusi", "M2_B0")]
     ci_auc, ci_sel = boot(d, P, selisih)
     hasil["ci_bawah"] = [ci_auc.get((r.metode, r.uji), (np.nan, np.nan))[0] for r in hasil.itertuples()]
     hasil["ci_atas"] = [ci_auc.get((r.metode, r.uji), (np.nan, np.nan))[1] for r in hasil.itertuples()]
