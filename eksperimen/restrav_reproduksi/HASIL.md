@@ -226,3 +226,18 @@ Selisih berpasangan (2.000 resampel): C2 − B0 pada source +0,157 [+0,131; +0,1
 **Konsekuensi:** (1) tidak ada solusi yang boleh diklaim dari uji ini; (2) ComGenVid sendiri tidak bisa menjadi dasar klaim tentang forensik temporal tanpa kontrol tampilan; (3) AUROC B0 0,84 lebih rendah daripada baseline satu-frame sederhana, sehingga kelemahan yang perlu dijawab adalah desain evaluasi, bukan hanya detektor.
 
 **Uji pasca-hoc (eksploratif, di luar docs/09, dijalankan setelah hasil Run 6, test sekali):** regresi logistik (C=0,05, bobot seimbang, normalisasi dari train, split v2) pada CLS satu frame saja: frame tengah **0,9907**, frame pertama **0,9902**; rata-rata 24 frame 0,9931 (tanpa CI). Jadi satu frame saja sudah memisahkan kelas ≈ 0,99 pada data ini. Kontrol yang masih belum ada dan akan butuh pra-registrasi + izin: acak urutan frame dalam video (B0-CLS, C1, C4 harus turun bila sinyalnya temporal).
+
+## Run 7 — Probe tahap 1 DecepTIV (docs/10; 18–19 Des 2026)
+
+Dataset DecepTIV (usulan, belum disetujui dosen), subset Real + HunyuanVideo + Open-Sora (latih/val/uji dalam-generator) + Veo3-T2V (uji lintas-generator). 4.066 video, fitur 0 gagal. Manifes `split/deceptiv_manifest_v1.csv` (commit `b8c6fcb`) dan aturan (docs/10, commit `39cee28`) dikunci sebelum fitur. Crop persegi → 224×224 (bukan squash kode asli).
+
+| Metode | Dalam-gabungan | Lintas-Veo3 [CI95] |
+|---|---|---|
+| M0 metadata | 1,000 | 0,995 [0,987; 1,000] |
+| M1 satu frame | 0,930 | 0,888 [0,867; 0,909] |
+| M2 B0 | 0,838 | **0,687** [0,650; 0,721] |
+| M3 B0 acak | 0,673 | 0,596 [0,560; 0,632] |
+| M4 B0-CLS | 0,765 | 0,673 [0,636; 0,709] |
+| M5 B0-CLS acak | 0,675 | 0,607 [0,570; 0,644] |
+
+Vonis docs/10 §6: **G1 gagal** (0,687 < 0,70), **G2 terpenuhi** (M2−M3 = +0,091 [+0,051; +0,130]), **G3 gagal** (M2−M1 = −0,202 [−0,244; −0,160]), **G4 terpicu** (metadata 1,000). Keputusan: tidak mengunduh generator lain dan tidak menjalankan H1 di DecepTIV tanpa pra-registrasi baru dan keputusan mahasiswa/dosen. Audit kebocoran deskriptif bersih (lihat docs/10 §8). Rincian dan batasan: `docs/10` §8.

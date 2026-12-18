@@ -89,3 +89,10 @@ Lihat tabel kronologi di `docs/00_KONTEKS_DAN_PROGRES.md` Bagian 4. Ringkasnya: 
 ## 18 Desember 2026 (malam) — Uji kandidat pembaca lintasan
 - Menanggapi permintaan "solusi bila hasil jelek": diuji empat model pembaca lintasan CLS (selisih orde-1/2; ide dari MOTSR dan V-PVP) dengan aturan yang dikunci lebih dulu (`docs/09`).
 - Hasil: AUROC 0,9948 pada test, tetapi baseline hanya-tampilan (Z0) juga 0,9948 → klaim dicabut. ComGenVid dapat dipisahkan oleh statistik tampilan CLS (≈ 0,995); uji pasca-hoc eksploratif: satu frame saja 0,990–0,991 (regresi logistik) dan hampir tidak terganggu kompresi. Implikasi besar untuk desain evaluasi (perlu dataset dengan isi dicocokkan atau kontrol tampilan) — bahan bimbingan.
+
+
+## 19 Desember 2026 (dini hari) — Probe tahap 1 DecepTIV
+- Mahasiswa menyetujui unduhan subset kecil DecepTIV (±25 GB; usulan asisten, belum disetujui dosen). Diunduh Real, HunyuanVideo, Open-Sora, Veo3-T2V ke `D:\Skripsi\data\deceptiv`; unduhan sempat terputus (wifi, laptop tidur; log lama salah menulis "selesai" karena bug kode status), dilanjutkan dengan resume tanpa data hilang.
+- Aturan (docs/10) dan manifes (`b8c6fcb`) di-commit sebelum fitur. Ekstraksi 4.066 video: 0 gagal.
+- **Hasil:** lintas-Veo3 AUROC metadata 0,995; satu frame 0,888; B0 0,687 [0,650; 0,721]; B0 acak 0,596. G1 gagal, G2 terpenuhi, G3 gagal, G4 terpicu. Audit kebocoran split bersih. Detail: `docs/10` §8, `HASIL.md` Run 7.
+- Keputusan menurut aturan terkunci: tidak mengunduh sisa dataset dan tidak menjalankan H1 di DecepTIV. Menunggu keputusan mahasiswa/dosen (CoCoVideo atau analisis dalam-generator, dengan pra-registrasi baru).

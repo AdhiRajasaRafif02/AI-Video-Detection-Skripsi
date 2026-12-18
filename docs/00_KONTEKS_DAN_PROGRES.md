@@ -505,3 +505,8 @@ Wang dkk. (2026). ReStraV sebagai baseline pada 12 gangguan termasuk H.264 QP 23
 ---
 
 **Status terakhir yang paling aman untuk diteruskan (13 November 2026):** fokus pada ReStraV + DINOv2 di bawah kompresi H.264, ditambah peningkatan metode. Usulan terbaru adalah **projector konsisten-kompresi sebelum geometri (P3)** dengan pembanding B0, B1, P1, P2 serta hipotesis H1–H3. Semuanya **masih rancangan untuk dibahas dengan dosen**, belum disetujui, belum diimplementasikan, dan belum ada hasil eksperimen. Langkah praktis terdekat: pilot kecil untuk menguji H1.
+
+---
+
+## 17. Pembaruan 19 Desember 2026: probe DecepTIV (revisi, jejak keputusan lama tidak dihapus)
+Setelah ComGenVid terbukti terpisah oleh tampilan satu frame (≈ 0,99) dan metadata (1,000), diusulkan DecepTIV (isi video asli dan AI dicocokkan; usulan, belum disetujui dosen). Probe tahap 1 (docs/10, aturan dikunci sebelum fitur): lintas-generator ke Veo3, ReStraV (B0) hanya 0,687, satu frame 0,888, metadata 0,995; urutan frame penting (B0 acak 0,596). Menurut aturan terkunci: G1 gagal, G3 gagal, G2 terpenuhi, G4 terpicu → tidak mengunduh sisa dan tidak menjalankan H1 di DecepTIV tanpa pra-registrasi baru. Rincian: `docs/10` §8, `eksperimen/restrav_reproduksi/HASIL.md` Run 7, `docs/04`.

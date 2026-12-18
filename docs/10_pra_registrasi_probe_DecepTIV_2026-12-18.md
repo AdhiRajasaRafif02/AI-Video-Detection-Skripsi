@@ -55,3 +55,36 @@ Tidak ada percobaan tambahan setelah melihat hasil; langkah lanjutan butuh pra-r
 - Generator latih hanya Hunyuan dan Open-Sora (kualitas lebih rendah dari Veo3); lintas-generator bisa rendah. Itu hasil yang sah.
 - Tiga topik saja (Firefighter, Soldier, Weather): klaim terbatas pada tiga jenis adegan itu.
 - Biaya: ±4.070 video × ±1,2 s ≈ 1,4 jam ekstraksi (perkiraan dari ComGenVid; akan diukur). Metadata dan manifes ±menit.
+
+## 8. Hasil probe tahap 1 (dijalankan 18–19 Des 2026, setelah manifes `b8c6fcb` dan skrip `39cee28` di-commit)
+
+Fitur: 4.066 video, 0 gagal, tanpa NaN (`D:\Skripsi\data\fitur\deceptiv_probe.h5`). Keluaran lengkap: `D:\Skripsi\data\hasil\deceptiv_probe\` (`auroc.csv`, `selisih.csv`). Bootstrap atas `pair_id`, 2.000 resampel. Tidak ada aturan yang diubah.
+
+| Metode | Dalam-Hunyuan | Dalam-Open-Sora | Dalam-gabungan | **Lintas-Veo3** [CI95] |
+|---|---|---|---|---|
+| M0 metadata teknis | 1,000 | 1,000 | 1,000 | 0,995 [0,987; 1,000] |
+| M1 satu frame (CLS) | 0,941 | 0,918 | 0,930 | 0,888 [0,867; 0,909] |
+| **M2 B0 (21 fitur)** | 0,891 | 0,786 | 0,838 | **0,687 [0,650; 0,721]** |
+| M3 B0, urutan diacak | 0,717 | 0,629 | 0,673 | 0,596 [0,560; 0,632] |
+| M4 B0-CLS | 0,818 | 0,712 | 0,765 | 0,673 [0,636; 0,709] |
+| M5 B0-CLS, urutan diacak | 0,728 | 0,621 | 0,675 | 0,607 [0,570; 0,644] |
+
+Rata-rata lima seed M2 lintas-Veo3: 0,683 ± 0,007 (semua seed di bawah 0,70).
+
+Selisih berpasangan (lintas-Veo3): M2 − M3 = +0,091 [+0,051; +0,130]; M2 − M1 = −0,202 [−0,244; −0,160]; M4 − M5 = +0,067 [+0,030; +0,105]; M2 − M4 = +0,013 [−0,015; +0,042].
+
+**Pembacaan menurut §6 (apa adanya):**
+- **G1: GAGAL.** AUROC M2 lintas-Veo3 = 0,687 < 0,70 (CI atas 0,721 dicatat deskriptif; aturan menguji titik estimasi). Cabang: "G1 tidak terpenuhi".
+- **G2: terpenuhi.** M2 − M3 > 0 pada lintas-Veo3 (batas bawah +0,051). Pemeriksaan: M3 dan M5 dilatih dan diuji pada fitur yang diacak (`uji_probe_deceptiv.py` baris 147), bukan sekadar diuji pada data acak, sehingga selisihnya bukan efek pergeseran distribusi.
+- **G3: GAGAL jelas.** Satu frame (0,888) mengungguli B0 (0,687) sekitar 0,20 pada lintas-Veo3.
+- **G4: TERPICU.** M0 = 1,000 pada dalam-gabungan dan 0,995 pada lintas-Veo3: metadata teknis saja memisahkan kelas, jadi semua evaluasi lanjutan wajib lewat re-encode seragam.
+
+**Arti (fakta terukur):** ReStraV generalisasi lemah ke generator yang belum dilihat (0,69); tampilan satu frame jauh lebih kuat; berbeda dengan ComGenVid, urutan frame di sini membawa sinyal (G2), yaitu ada sinyal temporal nyata tetapi lebih kecil daripada sinyal tampilan; metadata berkas saja sudah memisahkan kelas.
+
+**Keputusan menurut §6:** G1 tidak terpenuhi → tidak mengunduh generator lain dan tidak menjalankan H1 pada DecepTIV sekarang. Pilihannya (analisis dalam-generator, atau CoCoVideo) membutuhkan pra-registrasi baru dan keputusan mahasiswa/dosen. Tidak ada percobaan tambahan di atas probe ini.
+
+**Batasan (tidak mengubah vonis apa pun):**
+1. M1 dijalankan pada berkas mentah yang metadatanya memisahkan kelas sempurna (G4). Center-crop tidak menghapus artefak codec/resolusi di piksel, sehingga sebagian 0,888 mungkin jalan pintas yang sama; selisih G3 bisa terlalu besar. Alasan untuk membandingkan M1, M2, M3 setelah re-encode seragam pada pra-registrasi berikutnya. Bukan alasan memaafkan kegagalan G3.
+2. M2 memakai crop persegi, bukan kode asli ReStraV (squash 224×224); bukan reproduksi persis.
+3. Latih hanya 2 generator (800 pasangan); uji lintas hanya satu generator (Veo3-T2V, 418 pasangan); tiga topik; dataset baru (paper v1, belum direplikasi).
+4. **Audit kebocoran antar split (deskriptif, bukan gerbang pra-registrasi; `audit_bocor_deceptiv.py`):** kemiripan kosinus CLS frame pertama pada klip Real bernomor berurutan: satu split rata-rata 0,557 (n = 837); melewati batas split 0,213 (n = 184); pasangan acak satu kategori 0,214. Tetangga terdekat Real test di train/val: rata-rata 0,611 (pembanding dalam train 0,631); 0 dari 418 di atas 0,95. Tidak tampak kebocoran; split resmi tampak sudah berkelompok per video sumber.

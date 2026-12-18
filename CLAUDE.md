@@ -11,7 +11,7 @@ File ini dibaca otomatis oleh Claude Code setiap sesi. Isinya ringkasan status t
 
 ## Status terkini (perbarui bagian ini setiap ada perubahan)
 
-**Terakhir diperbarui:** 18 Desember 2026 (sore: hasil pilot H1)
+**Terakhir diperbarui:** 19 Desember 2026 (dini hari: hasil probe DecepTIV)
 
 | Hal | Status |
 |---|---|
@@ -30,6 +30,7 @@ File ini dibaca otomatis oleh Claude Code setiap sesi. Isinya ringkasan status t
 | Jawaban 6 pertanyaan (18 Des) | Tanggal seminar belum diketahui (kemungkinan akhir Des/awal Jan; secepatnya). Panduan prodi ada (zip `Seminar_proposal_rafif`: pedoman UI 2025, template TA, contoh proposal Teknik Komputer FTUI). Bimbingan berikutnya hari ini/paling lambat minggu depan. Penguji menurut mahasiswa: Dr. Eng. Mia Rizkinia, S.T., M.T. (belum dikonfirmasi apakah juga pembimbing). Dataset: ComGenVid, mahasiswa terbuka menambah; Sora ber-watermark boleh dipakai. GPU: hanya GTX 1650 4 GB; terukur cukup, sewa tidak disarankan (`docs/08` §9) |
 | Uji kandidat pembaca lintasan (docs/09) | **Selesai 18 Des, klaim dicabut.** Model yang belajar dari lintasan CLS mendapat AUROC test 0,9948 (B0 0,8376), tetapi baseline hanya-tampilan-frame (Z0) juga 0,9948: pemisahan berasal dari tampilan/isi frame, bukan gerakan. Tidak bisa dijadikan solusi. **Temuan: pada ComGenVid statistik tampilan CLS (mean+std atas waktu) memisahkan kelas ≈ 0,995 dan tahan sampai CRF 40; uji pasca-hoc (eksploratif, di luar docs/09): regresi logistik pada CLS satu frame saja 0,990–0,991 (frame tengah/pertama), rata-rata 24 frame 0,993. README tidak menyatakan isi dicocokkan antar kelas.** Kontrol FPS/resolusi tidak menangkap ini. Rincian: `HASIL.md` Run 6 |
 | Rancangan inti | Usulan `docs/08` §7 (B0, B0-CLS, H1, B1, P3, P2, batas atas di CRF terberat; P-A pembanding klasik; sisanya opsional). **Usulan, belum disetujui dosen** |
+| Probe DecepTIV tahap 1 (docs/10) | **Selesai 19 Des (hasil nyata; dataset = usulan, belum disetujui dosen).** Subset Real + HunyuanVideo + Open-Sora (latih) dan Veo3-T2V (uji lintas-generator), 4.066 video, aturan dikunci sebelum fitur (`39cee28`, `b8c6fcb`). AUROC lintas-Veo3: metadata 0,995; satu frame 0,888; **B0 0,687 [0,650; 0,721]**; B0 urutan diacak 0,596; B0-CLS 0,673. **G1 gagal** (0,687 < 0,70), **G2 terpenuhi** (urutan frame penting: +0,091 [+0,051; +0,130], beda dari ComGenVid), **G3 gagal** (satu frame mengungguli B0 ≈ 0,20), **G4 terpicu** (metadata 1,000 → wajib re-encode seragam). Audit kebocoran split bersih (deskriptif). Keputusan docs/10 §6: **tidak mengunduh generator lain dan tidak menjalankan H1 di DecepTIV** tanpa pra-registrasi baru + keputusan mahasiswa/dosen; pilihan: analisis dalam-generator atau CoCoVideo (mahasiswa mengirim permintaan akses sendiri; belum). Batasan: M1 juga bisa memakai artefak codec; crop persegi bukan kode asli. Rincian: `docs/10` §8, `HASIL.md` Run 7 |
 | Judul, CRF final, persetujuan metode | Belum final |
 
 ## Peta repo
@@ -45,6 +46,8 @@ File ini dibaca otomatis oleh Claude Code setiap sesi. Isinya ringkasan status t
 | `docs/06_kesiapan_seminar_proposal_2026-12-18.md` | **Baca sebelum menulis Bab 1–3.** Telaah kritis (lubang desain B1–B10 diurutkan), inkonsistensi antar dokumen, daftar komponen seminar proposal, pertanyaan terbuka untuk mahasiswa |
 | `docs/07_pra_registrasi_pilot_H1_2026-12-18.md` | **Aturan keputusan pilot H1 (dikunci sebelum hasil kompresi)**, perubahan setelah pra-registrasi, rencana cadangan per hasil |
 | `docs/08_rancangan_inti_dan_jawaban_2026-12-18.md` | Jawaban atas telaah `docs/06` (source, batas atas, angka paper, karya dekat, cakupan inti, desain projector, dataset/GPU, kepatuhan AI) dan bahan bimbingan satu halaman |
+| `docs/09_pra_registrasi_kandidat_pembaca_2026-12-18.md` | Pra-registrasi dan hasil uji kandidat pembaca lintasan CLS (klaim dicabut) |
+| `docs/10_pra_registrasi_probe_DecepTIV_2026-12-18.md` | Pra-registrasi aturan go/no-go probe DecepTIV (dikunci sebelum fitur) dan hasilnya (§8) |
 | `referensi/daftar_referensi.md` | Daftar paper dengan tautan dan catatan relevansi |
 | `eksperimen/restrav_reproduksi/` | Kode ReStraV resmi (`upstream/`) + versi lokal untuk ComGenVid: `restrav_lokal.py`, `ekstrak_fitur.py`, `train_lokal.py`, protokol B0 (`buat_split.py`, `train_b0.py`, `uji_b0.py`, `split/`), `PERUBAHAN.md`, dan `HASIL.md` (catatan setiap run) |
 | `eksperimen/persiapan_data/` | `unduh_comgenvid.py` |
@@ -88,3 +91,4 @@ Jangan commit PDF paper (hak cipta), dataset video, atau file embedding besar. S
 4. **Pilot H1 selesai (18 Des): tidak konklusif.** Berikutnya (menurut `docs/07` §9): pengulangan pada val+test gabungan dengan aturan yang sama (encode + ekstraksi val ±1.018 video per CRF, ±4 jam; perlu `--split` pada `jalankan_pilot_h1.py` dan penggabungan val+test pada `eval_h1.py`); keputusan akhir dari pengulangan, keduanya dilaporkan. Setelah itu bawa hasil ke bimbingan sebelum menetapkan CRF latih/cakupan inti.
 5. ~~B0-CLS~~ (selesai 18 Des: 0,776 ± 0,003). ~~Michels dkk.~~ dibaca 18 Des. Berikutnya: pencarian literatur lebih luas sebelum paragraf kebaruan.
 6. ~~6 pertanyaan~~ dijawab 18 Des (lihat tabel status). Sisa: tanggal seminar pasti, aturan AI prodi, gaya sitasi, status penguji (apakah juga pembimbing), hasil bimbingan.
+7. **Probe DecepTIV selesai (19 Des): G1 gagal, G3 gagal, G2 terpenuhi.** Berikutnya (semua butuh keputusan mahasiswa/dosen dan pra-registrasi baru): (a) bawa ke bimbingan: H1 tidak konklusif, satu frame ≈ 0,99 di ComGenVid dan 0,89 di DecepTIV, ReStraV 0,69 lintas-generator; (b) mahasiswa mengirim permintaan akses CoCoVideo (dataset berpasangan, tanpa generator 8 fps); (c) bila dilanjutkan di DecepTIV: re-encode seragam sebelum membandingkan M1/M2/M3, atau analisis dalam-generator.
