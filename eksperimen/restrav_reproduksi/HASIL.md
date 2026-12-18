@@ -241,3 +241,15 @@ Dataset DecepTIV (usulan, belum disetujui dosen), subset Real + HunyuanVideo + O
 | M5 B0-CLS acak | 0,675 | 0,607 [0,570; 0,644] |
 
 Vonis docs/10 §6: **G1 gagal** (0,687 < 0,70), **G2 terpenuhi** (M2−M3 = +0,091 [+0,051; +0,130]), **G3 gagal** (M2−M1 = −0,202 [−0,244; −0,160]), **G4 terpicu** (metadata 1,000). Keputusan: tidak mengunduh generator lain dan tidak menjalankan H1 di DecepTIV tanpa pra-registrasi baru dan keputusan mahasiswa/dosen. Audit kebocoran deskriptif bersih (lihat docs/10 §8). Rincian dan batasan: `docs/10` §8.
+
+## Run 8 — Re-encode seragam DecepTIV, CRF 0 dan CRF 35 (docs/11; 19 Des 2026)
+Hasil nyata. Aturan dikunci dan di-commit sebelum encode penuh (`3a6e58e`). Semua 4.066 video (asli dan AI, semua split) dipotong 2,5 s di tengah klip, crop persegi, 256×256, 24 fps, 60 frame, libx264 (CRF 0 dan CRF 35); 0 gagal; metadata seragam terverifikasi. Ekstraksi DINOv2 ±1 jam per kondisi. Tidak ada percobaan tambahan.
+
+Lintas-Veo3 AUROC [CI95]; mentah (docs/10) → seragam CRF 0 → seragam CRF 35:
+- metadata M0′: 0,995 → 0,656 → 0,636 (dalam-gabungan 1,000 → 0,557 → 0,535)
+- satu frame M1′: 0,888 → 0,882 [0,860; 0,904] → 0,852 [0,827; 0,875]
+- B0 M2′: 0,687 → 0,714 [0,679; 0,749] → 0,745 [0,712; 0,779]
+- B0 acak M3′: 0,596 → 0,584 → 0,619
+- fusi M6: 0,880 [0,857; 0,902] → 0,860 [0,835; 0,884]; fusi-acak M7: 0,880 → 0,853
+
+Keputusan menurut docs/11 §4: Q1 netral (0,557 < 0,90); Q2 tampilan generator, bukan wadah (ΔM1 = −0,006 [−0,010; −0,002]); G1′ terpenuhi, G2′ terpenuhi, **G3′ gagal** di kedua kondisi (M2′ − M1′ = −0,168 dan −0,107, CI atas < 0); **Q4 fusi gagal** (M6 − M1′ CI bawah ≤ 0 di CRF 0; M6 − M7 CI bawah ≤ 0 di kedua kondisi); Q5: B0 tahan (Δ lintas-Veo3 +0,031, dalam-gabungan −0,006), satu frame dan fusi tidak tahan (Δ −0,02 sampai −0,04). Cabang: "G3′ gagal dan Q4 gagal" → bingkai ulang sebagai evaluasi terkontrol, bawa ke dosen. Rincian dan batasan: `docs/11` §8. Berkas tabel di `D:\Skripsi\data\hasil\deceptiv_seragam_crf00\`, `...crf35\`, dan dua CSV pembanding.

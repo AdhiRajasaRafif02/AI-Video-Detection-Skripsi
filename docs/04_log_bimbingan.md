@@ -96,3 +96,9 @@ Lihat tabel kronologi di `docs/00_KONTEKS_DAN_PROGRES.md` Bagian 4. Ringkasnya: 
 - Aturan (docs/10) dan manifes (`b8c6fcb`) di-commit sebelum fitur. Ekstraksi 4.066 video: 0 gagal.
 - **Hasil:** lintas-Veo3 AUROC metadata 0,995; satu frame 0,888; B0 0,687 [0,650; 0,721]; B0 acak 0,596. G1 gagal, G2 terpenuhi, G3 gagal, G4 terpicu. Audit kebocoran split bersih. Detail: `docs/10` §8, `HASIL.md` Run 7.
 - Keputusan menurut aturan terkunci: tidak mengunduh sisa dataset dan tidak menjalankan H1 di DecepTIV. Menunggu keputusan mahasiswa/dosen (CoCoVideo atau analisis dalam-generator, dengan pra-registrasi baru).
+
+## 19 Desember 2026 (pagi) — Re-encode seragam DecepTIV (docs/11)
+- Mahasiswa menyetujui eksperimen re-encode seragam (balasan atas rekomendasi: gunakan dataset yang ada dulu; CoCoVideo menyusul setelah seminar proposal; bimbingan minggu depan). Mahasiswa juga menanyakan dataset buatan sendiri: rekomendasi asisten belum sekarang (tidak menyelesaikan kekuatan satu frame; waktu mepet), hanya tambahan kecil nanti.
+- Aturan (docs/11) dan skrip di-commit sebelum encode (`3a6e58e`). 4.066 video × CRF 0/35 diproses, 0 gagal (±1,5 jam encode+ekstraksi per kondisi).
+- **Hasil:** metadata 0,995 → 0,656 lintas-Veo3 (jalan pintas wadah netral); satu frame 0,882 / 0,852 (tidak turun setelah wadah disamakan); B0 0,714 / 0,745; G3′ gagal; fusi (Q4) gagal; B0 tahan CRF 35, satu frame turun 0,03–0,04. Detail `docs/11` §8, `HASIL.md` Run 8.
+- Keputusan menurut aturan terkunci: skripsi dibingkai ulang sebagai evaluasi terkontrol; dibawa ke bimbingan minggu depan. Tidak ada percobaan tambahan tanpa pra-registrasi baru dan izin mahasiswa. Dataset DecepTIV tetap usulan, belum disetujui dosen.

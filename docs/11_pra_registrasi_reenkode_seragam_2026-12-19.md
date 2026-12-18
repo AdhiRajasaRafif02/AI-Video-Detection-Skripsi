@@ -41,3 +41,40 @@ M6/M7 pada fitur mentah docs/10 (belum pernah dilihat), hanya sebagai gambaran; 
 
 ## 7. Rencana eksekusi
 Encode CRF 0 (±25 menit) → ekstraksi fitur CRF 0 (±70 menit) sambil encode CRF 35 → ekstraksi fitur CRF 35 (±70 menit) → metadata dan probe `uji_probe_deceptiv.py --fusi` per kondisi → `bandingkan_kondisi.py`. Total ±3 jam; laptop harus tetap menyala.
+
+## 8. Hasil (dijalankan 19 Des 2026, 00.23–01.58; aturan §4 tidak diubah)
+Pipeline selesai tanpa galat: 4.066 video × 2 kondisi (CRF 0 dan CRF 35), 0 gagal. Metadata hasil re-encode seragam: semua video 256×256, 24 fps, 60 frame, 2,5 s, h264, yuv420p. Nilai di bawah adalah AUROC [CI95 bootstrap pair_id, 2.000×]; tabel lengkap di `D:\Skripsi\data\hasil\deceptiv_seragam_crf00\`, `...crf35\`, `bandingan_seragam0_vs_mentah.csv`, `bandingan_crf35_vs_crf0.csv` (di luar repo; ringkasan di `HASIL.md` Run 8).
+
+| Metode (lintas-Veo3) | mentah (docs/10) | seragam CRF 0 | seragam CRF 35 |
+|---|---|---|---|
+| M0′ metadata | 0,995 | 0,656 [0,618; 0,694] | 0,636 [0,599; 0,671] |
+| M1′ satu frame | 0,888 | 0,882 [0,860; 0,904] | 0,852 [0,827; 0,875] |
+| M2′ B0 (ReStraV) | 0,687 | 0,714 [0,679; 0,749] | 0,745 [0,712; 0,779] |
+| M3′ B0 urutan diacak | 0,596 | 0,584 [0,547; 0,621] | 0,619 [0,583; 0,656] |
+| M6 fusi | — | 0,880 [0,857; 0,902] | 0,860 [0,835; 0,884] |
+| M7 fusi-acak | — | 0,880 [0,857; 0,902] | 0,853 [0,828; 0,877] |
+
+Dalam-gabungan: M0′ 0,557 (CRF 0) dan 0,535 (CRF 35); M1′ 0,929 dan 0,888; M2′ 0,835 dan 0,829.
+
+**Penerapan aturan §4 (apa adanya):**
+- **Q1:** M0′ dalam-gabungan 0,557 < 0,90 → jalan pintas metadata teknis netral setelah wadah disamakan (pada data mentah 1,000). Catatan: pada lintas-Veo3 M0′ masih 0,656 (CRF 0) dan 0,636 (CRF 35), CI bawah > 0,5; yang tersisa kemungkinan bitrate (median bitrate CRF 35: Real 59 kb/s, Hunyuan 63, Open-Sora 79, Veo3 95), tidak diuji lebih jauh.
+- **Q2:** ΔM1 (seragam CRF 0 − mentah) lintas-Veo3 = −0,006 [−0,010; −0,002] → memenuhi cabang "kekuatan satu frame berasal dari tampilan generator, bukan perbedaan wadah" (≥ −0,03 dan CI bawah > −0,05). Menyamakan wadah hampir tidak menurunkan satu frame.
+- **Q3 (per kondisi):** G1′ terpenuhi di kedua kondisi (M2′ 0,714 dan 0,745 ≥ 0,70; CI bawah > 0,5; titik estimasi CRF 0 hanya sedikit di atas ambang, CI bawah 0,679). G2′ terpenuhi (M2′ − M3′ = +0,130 [+0,090; +0,171] dan +0,126 [+0,086; +0,165]). **G3′ GAGAL di kedua kondisi:** M2′ − M1′ = −0,168 [−0,208; −0,126] (CRF 0) dan −0,107 [−0,147; −0,065] (CRF 35); satu frame tetap lebih kuat daripada ReStraV.
+- **Q4 fusi: GAGAL.** M6 − M1′ lintas-Veo3: −0,003 [−0,011; +0,006] (CRF 0, gagal) dan +0,008 [+0,0001; +0,016] (CRF 35, CI bawah hampir nol). M6 − M7: −0,0001 [−0,008; +0,008] (CRF 0) dan +0,007 [−0,001; +0,015] (CRF 35), keduanya gagal. Fitur lintasan tidak menambah apa pun di atas tampilan satu frame pada lintas-Veo3 (pada dalam-gabungan ada tambahan kecil +0,007 [+0,004; +0,011] di CRF 0, tetapi M6 − M7 hanya +0,005 [+0,001; +0,008]; aturan menguji lintas-Veo3).
+- **Q5 ketahanan (Δ CRF 35 − CRF 0; "tahan" bila CI bawah > −0,03):**
+
+| Metode | lintas-Veo3 | dalam-gabungan |
+|---|---|---|
+| M1′ satu frame | −0,031 [−0,046; −0,016], tidak tahan | −0,041 [−0,053; −0,030], tidak tahan |
+| M2′ B0 | +0,031 [+0,005; +0,056], tahan | −0,006 [−0,026; +0,014], tahan |
+| M6 fusi | −0,020 [−0,035; −0,006], tidak tahan | −0,041 [−0,053; −0,029], tidak tahan |
+
+**Cabang peta keputusan (§4): "G3′ gagal dan Q4 gagal"** → tidak ada metode berbasis lintasan yang terbukti pada data ini; skripsi dibingkai ulang sebagai evaluasi terkontrol (audit jalan pintas, ketahanan kompresi) dan dibawa ke dosen. Tidak ada percobaan tambahan di atas ini; langkah lanjutan butuh pra-registrasi baru dan keputusan mahasiswa/dosen.
+
+**Arti (fakta terukur, tanpa melampaui aturan):**
+1. Jalan pintas metadata menghilang setelah wadah disamakan (1,000 → 0,557 dalam-gabungan), jadi audit re-encode memang diperlukan.
+2. Satu frame tidak turun setelah wadah disamakan (Q2): kekuatannya berasal dari tampilan generator, bukan wadah. Batasan: re-encode tidak menghapus jejak kompresi lama di piksel (§5 butir 1), jadi "bukan wadah" tidak sama dengan "bukan artefak kompresi sebelumnya".
+3. ReStraV (B0) membaca sinyal urutan frame yang nyata (G2′), tetapi sinyal itu lebih lemah daripada tampilan satu frame (G3′ gagal di kedua kondisi).
+4. Pada kompresi berat CRF 35, ReStraV tidak turun (dalam-gabungan −0,006; lintas-Veo3 naik +0,031), sedangkan satu frame turun 0,03–0,04. Jadi selisih ReStraV − satu frame menyempit (−0,168 → −0,107), tetapi ReStraV tetap di bawah. Kenaikan M2′ di CRF 35 tidak punya penjelasan terverifikasi (hipotesis, belum diuji: kompresi menyamakan tekstur halus antar kelas); jangan disebut "kompresi membantu ReStraV".
+
+**Batasan tambahan:** fusi M6 diuji di data yang membentuk hipotesisnya; hasil lintas-Veo3 hanya satu generator uji; satu kondisi kompresi berat (CRF 35) dan satu kontrol (CRF 0); resolusi 256 membuang detail halus; DecepTIV masih usulan, belum disetujui dosen.
