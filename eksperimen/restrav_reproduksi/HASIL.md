@@ -201,3 +201,26 @@ Dijalankan **persis** menurut `docs/07` (aturan dikunci dan di-commit sebelum fi
 - Catatan: `bal_acc` memakai τ dari val source dan menurun (0,761 → 0,728); bukan metrik keputusan.
 
 **Langkah berikutnya menurut `docs/07` §9 (tidak konklusif):** satu kali pengulangan pada split val + test gabungan (±2.037 video), aturan keputusan tidak berubah, keputusan akhir dari pengulangan; keduanya dilaporkan. **Belum dijalankan** (butuh encode + ekstraksi val ±1.018 video per CRF, ±4 jam).
+
+
+## Run 6 — Uji kandidat pembaca lintasan CLS (docs/09) — 18 Des 2026
+
+Dijalankan sekali menurut `docs/09` (aturan dikunci dan di-commit sebelum eksperimen: `2a1965e`; skrip `dae72f9`). Keluaran: `D:\Skripsi\data\hasil\kandidat\` dan `kandidat.log`. Seleksi kandidat dan ukuran hanya dari AUROC val; test disentuh sekali.
+
+**Val AUROC (rata-rata 5 seed):** C1 0,955–0,958; C2 0,994–0,995; C3 0,807; C4 0,962–0,968; **Z0 (hanya z mentah) 0,994–0,995**. Terpilih (val saja): C2 d=64.
+
+**Test (1.019 video; titik):**
+
+| Model | source | CRF 0 | CRF 10 | CRF 20 | CRF 30 | CRF 40 |
+|---|---|---|---|---|---|---|
+| B0 | 0,8376 | 0,8376 | 0,8394 | 0,8371 | 0,8327 | 0,7985 |
+| C2 | 0,9948 | 0,9948 | 0,9948 | 0,9946 | 0,9934 | 0,9876 |
+| **Z0** | 0,9948 | 0,9948 | 0,9948 | 0,9946 | 0,9933 | 0,9868 |
+
+Selisih berpasangan (2.000 resampel): C2 − B0 pada source +0,157 [+0,131; +0,184]; pada CRF 40 +0,189; Δ_C(40) = −0,007 [−0,011; −0,004]; **C2 − Z0 pada source −0,0000 [−0,0004; +0,0004]**. Subset FPS/resolusi dicocokkan: C2 = Z0 = 0,993–0,997 di ketiganya (B0 0,81–0,87).
+
+**Keputusan menurut docs/09 §4: KLAIM DICABUT** (kriteria 4 gagal: C2 tidak lebih baik dari Z0). Kriteria 1–3 terpenuhi secara angka, tetapi tidak bermakna, karena model hanya perlu mengenali tampilan frame.
+
+**Arti (fakta terukur):** pada ComGenVid, satu frame (embedding CLS DINOv2 per frame, dirata-ratakan dan di-std atas waktu, tanpa informasi gerakan) memisahkan asli dari AI dengan AUROC ≈ 0,995 dan nyaris tidak terganggu kompresi sampai CRF 40. Kontrol FPS dan resolusi tidak membantu karena yang dipakai model adalah tampilan/isi, bukan FPS atau resolusi. **Penjelasan (hipotesis, belum diuji):** isi dan gaya visual berbeda antar kelas (MSVD = klip YouTube lama; VEO3 = video dari prompt pengguna; README ComGenVid tidak menyatakan isi dicocokkan). Apakah itu "isi" atau "tampilan khas generator" tidak bisa dibedakan dari data ini. C3 (hanya besar gerakan antar frame) mendapat val 0,807, mirip B0; C1 dan C4 (selisih bertanda) 0,955–0,968 tetapi **belum dikontrol** terhadap kebocoran tampilan lewat arah selisih.
+
+**Konsekuensi:** (1) tidak ada solusi yang boleh diklaim dari uji ini; (2) ComGenVid sendiri tidak bisa menjadi dasar klaim tentang forensik temporal tanpa kontrol tampilan; (3) AUROC B0 0,84 lebih rendah daripada baseline satu-frame sederhana, sehingga kelemahan yang perlu dijawab adalah desain evaluasi, bukan hanya detektor.

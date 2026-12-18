@@ -84,3 +84,8 @@ Lihat tabel kronologi di `docs/00_KONTEKS_DAN_PROGRES.md` Bagian 4. Ringkasnya: 
 - **Hasil: TIDAK KONKLUSIF.** Δ AUROC(CRF 40) = −0,039 [−0,0585; −0,0202], δ = 0,03. AUROC datar sampai CRF 30, turun hanya di CRF 40 (0,8376 → 0,7985). Detail di HASIL.md Run 5 dan docs/07 §10.
 - Langkah berikutnya menurut docs/07 §9: pengulangan pada val+test gabungan. Belum dijalankan; menunggu keputusan mahasiswa soal waktu komputasi (±4 jam).
 - Bahan bimbingan: hasil ini mengubah argumen projector (penurunan baru jelas di CRF yang sangat berat, bitrate 0,11–0,24 Mbps); perlu didiskusikan dengan dosen apakah CRF 40 realistis sebagai skenario.
+
+
+## 18 Desember 2026 (malam) — Uji kandidat pembaca lintasan
+- Menanggapi permintaan "solusi bila hasil jelek": diuji empat model pembaca lintasan CLS (selisih orde-1/2; ide dari MOTSR dan V-PVP) dengan aturan yang dikunci lebih dulu (`docs/09`).
+- Hasil: AUROC 0,9948 pada test, tetapi baseline hanya-tampilan (Z0) juga 0,9948 → klaim dicabut. ComGenVid dapat dipisahkan oleh satu frame (≈ 0,995) dan hampir tidak terganggu kompresi. Implikasi besar untuk desain evaluasi (perlu dataset dengan isi dicocokkan atau kontrol tampilan) — bahan bimbingan.

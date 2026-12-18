@@ -32,3 +32,7 @@ Hasil bertingkat: 1–4 terpenuhi = **berhasil**; 1 terpenuhi tetapi 2 tidak = *
 - *Tidak berhasil di CLS saja:* fase 2 = pembaca bergaya V-PVP; ubah ekstraksi agar menyimpan juga mean |Δpatch| per pasangan frame (384-D) untuk source dan test terkompresi (±1,7 jam + ±1,5 jam; **minta izin dulu**).
 - *Ketahanan belum:* fase berikut = data latih terkompresi (B1 `docs/08` §7) + pembaca terpilih; butuh encode dan ekstraksi data latih (±9 jam per 2 CRF; minta izin dulu).
 - Keterbatasan yang sudah diketahui: satu dataset, dua generator, satu sumber real; hasil ini tidak boleh digeneralisasi.
+
+
+## 6. Hasil (ditulis 18 Des 2026, setelah uji; aturan di atas tidak diubah)
+Keputusan §4: **KLAIM DICABUT**. C2 (terpilih dari val) mendapat 0,9948 pada test source, tetapi Z0 (hanya tampilan frame) juga 0,9948; selisih C2 − Z0 = −0,0000 [−0,0004; +0,0004]. Rincian dan tabel di `eksperimen/restrav_reproduksi/HASIL.md` Run 6. Catatan keterbukaan: kriteria 3 (subset FPS/resolusi) tidak mampu mendeteksi kebocoran tampilan; kontrol tampilan harus berupa kontrol isi/tampilan, bukan hanya FPS/resolusi. Tidak ada percobaan tambahan setelah melihat hasil; langkah berikutnya perlu pra-registrasi baru.
