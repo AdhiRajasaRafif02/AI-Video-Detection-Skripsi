@@ -71,3 +71,10 @@ Ditulis di muka supaya pergeseran kerangka skripsi setelah melihat hasil tidak d
 Catatan teknis bootstrap: kolom `group` pada split berisi YouTube ID untuk MSVD (269 kelompok dari 339 klip test) dan satu kelompok per video untuk Sora (340) dan VEO3 (340), sesuai §5.
 
 Skrip evaluasi: `eksperimen/restrav_reproduksi/eval_h1.py` (rata-rata skor 5 seed; irisan video test di semua kondisi, jumlah yang terbuang dilaporkan; bootstrap berpasangan 2.000×, seed acak 12345 tetap; menerapkan §6 dan Perubahan 3 secara otomatis). Indeks fitur mean curvature `mu_t` = 17 (urutan: d1–d7, θ1–θ6, mu_d, mn_d, mx_d, var_d, mu_t, mn_t, mx_t, var_t).
+
+
+## 10. Hasil pilot (ditulis 18 Des 2026, setelah evaluasi; aturan di atas tidak diubah)
+
+`eval_h1.py` dijalankan sekali pada 1.019 video test (irisan penuh, terbuang 0). **Δ(CRF 40) = −0,0390, CI95 [−0,0585; −0,0202] → TIDAK KONKLUSIF** (batas atas CI tidak di bawah −0,03; CI tidak di dalam ±0,03). Monotonik terpenuhi. Δ(0) = 0,0000 (kontrol pipeline lulus; rujukan = source). AUROC datar sampai CRF 30 (|Δ| ≤ 0,005), turun hanya di CRF 40. Tabel lengkap dan pola deskriptif di `eksperimen/restrav_reproduksi/HASIL.md` (Run 5). Sesuai §9: langkah berikutnya satu pengulangan pada val + test gabungan; belum dijalankan.
+
+Catatan keterbukaan: eval_h1.py gagal sekali saat mencetak karakter Δ ke konsol Windows (cp1252) setelah bootstrap selesai; dijalankan ulang dengan `PYTHONIOENCODING=utf-8`. Tidak ada perubahan aturan atau kode analisis; bootstrap deterministik (seed 12345).

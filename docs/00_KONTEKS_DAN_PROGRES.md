@@ -434,6 +434,8 @@ Wang dkk. (2026). ReStraV sebagai baseline pada 12 gangguan termasuk H.264 QP 23
 - **Perubahan angka yang dikutip:** "split 70/15/15" di bagian lama dokumen ini diganti split tetap 60/20/20 berkelompok; ReStraV paper Tabel 1: Acc 94,17 / AUROC 98,63 (hlm. 6, arXiv v4), abstrak menulis akurasi 97,17.
 - **Belum diketahui:** hasil pilot H1 (berjalan), tanggal seminar, aturan AI prodi, status penguji, keberadaan Michels dkk. 2026.
 
+**Hasil pilot H1 (18 Des 2026, malam):** tidak konklusif menurut aturan `docs/07` §6. AUROC B0 datar sampai CRF 30 dan turun di CRF 40 (0,8376 → 0,7985; Δ = −0,039, CI95 [−0,0585; −0,0202]). Detail di `eksperimen/restrav_reproduksi/HASIL.md` Run 5 dan `docs/07` §10. Langkah berikutnya: pengulangan val+test gabungan (`docs/07` §9).
+
 ## 12. Risiko dan keputusan yang perlu dibahas dengan pembimbing
 
 1. **Kontribusi yang diterima:** apakah dosen menerima projector konsisten-kompresi (P3) sebagai kontribusi, dan hipotesis H1–H3?

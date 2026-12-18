@@ -76,3 +76,11 @@ Dibuat `docs/05_studi_literatur_bab1_2026-11-21.md` untuk tugas dosen. Referensi
 ## Sebelumnya (Juli – Oktober 2026)
 
 Lihat tabel kronologi di `docs/00_KONTEKS_DAN_PROGRES.md` Bagian 4. Ringkasnya: eksplorasi topik (Juli) → fokus video AI terkompresi (Agustus) → ReStraV sebagai landasan (3 Sep) → arahan dosen: metode ringan, 2–3 paper 10 tahun terakhir termasuk review (24 Sep) → arah analisis + perbaikan, real dan AI dikompresi setara (1 Okt) → ReStraV vs MISLnet (8 Okt).
+
+
+## 18 Desember 2026 (malam) — Hasil pilot H1
+
+- Pilot selesai 14.56 (5 CRF × 1.019 video test; encode dan ekstraksi tanpa kegagalan). `eval_h1.py` dijalankan sekali; aturan `docs/07` diterapkan tanpa perubahan.
+- **Hasil: TIDAK KONKLUSIF.** Δ AUROC(CRF 40) = −0,039 [−0,0585; −0,0202], δ = 0,03. AUROC datar sampai CRF 30, turun hanya di CRF 40 (0,8376 → 0,7985). Detail di HASIL.md Run 5 dan docs/07 §10.
+- Langkah berikutnya menurut docs/07 §9: pengulangan pada val+test gabungan. Belum dijalankan; menunggu keputusan mahasiswa soal waktu komputasi (±4 jam).
+- Bahan bimbingan: hasil ini mengubah argumen projector (penurunan baru jelas di CRF yang sangat berat, bitrate 0,11–0,24 Mbps); perlu didiskusikan dengan dosen apakah CRF 40 realistis sebagai skenario.

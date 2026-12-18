@@ -176,3 +176,28 @@ Aturan keputusan: `docs/07`. Hasil menyusul di sini setelah `eval_h1.py` dijalan
 - **AUROC fitur tunggal (positif = AI; AI bernilai lebih rendah):** `mx_t` 0,712; `mu_t` 0,706; `var_d` 0,701; `th1` 0,700; `mn_d` MSVD vs Sora 0,497 dan MSVD vs VEO3 0,573. Tidak ada jalan pintas satu fitur (bandingkan MLP 0,835).
 
 **Source dengan 2.000 resampel bootstrap** (ensemble 5 seed, 1.019 video test, resampel per kelompok di dalam sumber; `eval_h1.py`, seed acak 12345): AUROC **0,8376 [0,8109; 0,8632]**; MSVD vs Sora 0,8268 [0,7937; 0,8596]; MSVD vs VEO3 0,8483 [0,8165; 0,8758]; gap `mu_t` real − AI +5,91° [+4,91; +6,92]. Setengah lebar CI ±0,026, jadi selisih di bawah ±0,03 AUROC antar kondisi sulit dibedakan dari derau pada n ini (dasar δ = 0,03 di `docs/07`).
+
+
+## Run 5 — Pilot H1 (kompresi H.264 CRF 0/10/20/30/40, test split v2) — 18 Des 2026
+
+Dijalankan **persis** menurut `docs/07` (aturan dikunci dan di-commit sebelum fitur CRF 40 ada: commit `705909e`, fitur `h1_crf40.h5` dibuat 13:32). B0 split v2 (5 seed, ensemble rata-rata skor) dievaluasi pada 1.019 video test yang sama di semua kondisi (terbuang 0; encode dan ekstraksi 1.019/1.019 berhasil di tiap CRF); τ dari val source; bootstrap berpasangan 2.000×, seed 12345, resampel per kelompok di dalam sumber. Keluaran: `D:\Skripsi\data\hasil\h1\` (hasil_h1.txt, titik.csv, delta.csv, bitrate.csv, hasil_h1.json).
+
+| Kondisi | AUROC semua [CI95] | MSVD vs Sora | MSVD vs VEO3 | Δ vs source [CI95] |
+|---|---|---|---|---|
+| source | 0,8376 [0,8109; 0,8632] | 0,8268 | 0,8483 | — |
+| CRF 0 | 0,8376 | 0,8268 | 0,8483 | 0,0000 [−0,0000; +0,0000] (kontrol pipeline lulus) |
+| CRF 10 | 0,8394 | 0,8292 | 0,8496 | +0,0018 [−0,0008; +0,0046] |
+| CRF 20 | 0,8371 | 0,8277 | 0,8466 | −0,0004 [−0,0051; +0,0046] |
+| CRF 30 | 0,8327 | 0,8286 | 0,8368 | −0,0049 [−0,0147; +0,0053] |
+| CRF 40 | 0,7985 [0,7690; 0,8276] | 0,7996 | 0,7975 | **−0,0390 [−0,0585; −0,0202]** |
+
+**Keputusan menurut `docs/07` §6 (δ = 0,03): TIDAK KONKLUSIF.** Titik Δ(40) = −0,039 melewati δ, tetapi batas atas CI (−0,020) tidak di bawah −δ (jadi "didukung" tidak terpenuhi), dan CI tidak berada di dalam (−0,03; +0,03) (jadi "tidak didukung" juga tidak terpenuhi). Monotonik terpenuhi (0 kenaikan titik antar-CRF berurutan). Rujukan = source (CI Δ(0) di dalam ±0,01).
+
+**Pola yang teramati (deskriptif, bukan keputusan):**
+- AUROC praktis datar sampai CRF 30 (|Δ| ≤ 0,005, semua CI memuat 0); penurunan hanya muncul di CRF 40 (turun 0,034 dari CRF 30, CI selisih [−0,051; −0,018]).
+- Penurunan lebih besar pada MSVD vs VEO3 (Δ = −0,051 [−0,074; −0,029]) daripada MSVD vs Sora (−0,027 [−0,049; −0,007]). Pemisahan per sumber ini **tidak** ada dalam aturan keputusan (eksploratif).
+- Gap `mu_t` (real − AI): +5,91° (source) → +5,92 / +5,74 / +5,59 → **+4,45° [+3,53; +5,36] (CRF 40)**; menyempit dan tetap positif. Deskriptif saja; penjelasan = hipotesis.
+- Bitrate keluaran (Mbps, rata-rata): CRF 0: MSVD 9,4 / Sora 20,7 / VEO3 37,1; CRF 10: 3,0 / 4,2 / 7,8; CRF 20: 1,0 / 1,5 / 3,0; CRF 30: 0,32 / 0,49 / 0,73; CRF 40: 0,11 / 0,17 / 0,24. Source (asli): 9,3 / 1,41 / 4,33. Jadi CRF 0 menggelembungkan bitrate Sora dan VEO3 jauh di atas sumbernya, dan di setiap CRF bitrate tiap kelas berbeda (kelas tidak terkompresi setara).
+- Catatan: `bal_acc` memakai τ dari val source dan menurun (0,761 → 0,728); bukan metrik keputusan.
+
+**Langkah berikutnya menurut `docs/07` §9 (tidak konklusif):** satu kali pengulangan pada split val + test gabungan (±2.037 video), aturan keputusan tidak berubah, keputusan akhir dari pengulangan; keduanya dilaporkan. **Belum dijalankan** (butuh encode + ekstraksi val ±1.018 video per CRF, ±4 jam).
