@@ -130,3 +130,6 @@ Lihat tabel kronologi di `docs/00_KONTEKS_DAN_PROGRES.md` Bagian 4. Ringkasnya: 
 
 ## 19 Desember 2026 (malam) — Paket kontrol A dan uji blok B (docs/18)
 - Atas arahan mahasiswa ("sampai Claude pede, jalankan"), dijalankan dua paket dengan aturan dikunci di muka (docs/18): paket A (kontrol pada fitur tersimpan; reproduksi docs/14 lulus) dan paket B (konfirmatori pada blok klip yang belum dipakai, 294 pasangan uji). Hasil B: penurunan ReStraV (−0,204 di CRF 45), pemulihan oleh data terkompresi (+0,113), dan ReStraV tetap di bawah satu frame (−0,099) **terkonfirmasi** dalam protokol ini; konsistensi tidak menambah (+0,0014, melintasi nol); tidak ada kandidat lain yang terbukti; satu frame ikut turun (−0,07). Transfer antar-generator ReStraV lemah (paket A, deskriptif). Belum ada keputusan dosen; semua tetap usulan/eksploratif sampai bimbingan.
+
+## 19 Desember 2026 (malam) — Ringkasan bimbingan diperbarui (docs/08 §13)
+- Atas permintaan mahasiswa, ringkasan satu halaman untuk bimbingan minggu depan diperbarui dengan paket B sebagai bukti utama; §12 ditandai diperbarui, tidak dihapus. Enam pertanyaan untuk dosen, termasuk apakah augmentasi + evaluasi terkontrol memenuhi "membuat sesuatu". Belum ada keputusan dosen.

@@ -165,6 +165,8 @@ Dari pedoman di zip `Seminar_proposal_rafif` (ringkasan, bukan salinan; lokasi =
 
 ## 12. Bahan bimbingan versi 19 Desember 2026 (satu halaman, untuk mahasiswa; menggantikan §11)
 
+> **[Diperbarui malam 19 Des 2026: lihat §13.]** Butir 1 "solusi yang diuji" dan butir 3 (konsistensi nyaris tidak menambah, CI 418 pasangan) direvisi oleh uji blok B di `docs/18` §7; teks di bawah dipertahankan sebagai jejak.
+
 Status: ringkasan hasil nyata dan keputusan yang diminta. Semua usulan di bawah **belum disetujui dosen**; dataset DecepTIV juga usulan.
 
 **1. Yang sudah diukur (nyata; aturan dikunci sebelum hasil, lokasi di dokumen).**
@@ -187,3 +189,29 @@ Status: ringkasan hasil nyata dan keputusan yang diminta. Semua usulan di bawah 
 - Projector (P3) belum pernah diuji sebagai model terlatih; hasil `docs/09` menunjukkan model yang membaca lintasan CLS mendapat 0,995 karena tampilan, bukan gerak (klaim dicabut).
 - Seminar proposal membahas rencana, bukan hasil (menurut mahasiswa); rencana yang koheren: masalah terukur (−0,090 di CRF 35, −0,204 di CRF 45), metode sadar-kompresi, rujukan, pembanding satu frame.
 - Bukti independen (literatur, bukan data kita): ReStraV 48–52 AUROC pada AIGVDBench (VAE Rhythm Tabel 2) dan 0,65 vs 0,96 untuk probe linear CLIP (Phantom Tabel 1); protokol keduanya bukan sampling asli ReStraV (`docs/13` §7). Penguji yang membaca literatur 2026 dapat mengangkatnya; relevan untuk keputusan nomor 1.
+
+## 13. Bahan bimbingan versi 19 Desember 2026 (malam; satu halaman; memperbarui §12 dengan paket B)
+
+Status: semua usulan **belum disetujui dosen**; dataset DecepTIV usulan. Angka dari `docs/18` §6–7 dan `HASIL.md` Run 11–12; aturan dikunci sebelum angka.
+
+**1. Bukti utama (uji pada 294 pasangan klip yang tidak dipakai melatih/memilih; CRF 45 tak pernah dilihat; dalam-gabungan Hunyuan + Open-Sora; "terkonfirmasi" = dalam uji kita sendiri, belum di dataset lain).**
+- ReStraV dilatih video bersih turun jelas: CRF 0 0,843 → CRF 45 0,639 (**−0,204**, CI rantai [−0,253; −0,158]).
+- Melatih dengan salinan terkompresi memulihkan **+0,113** (CI [+0,059; +0,152]); kira-kira +0,10 dari data terkompresi dan +0,01 dari normalisasi gabungan. Level sejalan dengan hasil split lama (docs/14).
+- ReStraV tetap **0,099 di bawah satu frame** (CI [−0,171; −0,048]); satu frame juga turun −0,07 dan belum punya solusi kompresi.
+- **Tidak terbukti:** suku konsistensi (+0,0014 di atas augmentasi, CI melintasi nol; efek +0,0045 di split lama tidak bereplikasi pasti); rata-rata 24 frame (≈ +0,013); satu frame yang dilatih hanya di CRF 35 (+0,016 di CRF 45, −0,012 di CRF 0).
+- Transfer antar-generator (paket A, deskriptif): ReStraV 0,50–0,67, satu frame 0,76–0,82.
+
+**2. Pertanyaan untuk dosen.**
+1. Apakah **augmentasi kompresi + evaluasi terkontrol (audit jalan pintas, ketahanan, kontrol satu frame)** memenuhi "membuat sesuatu", atau wajib ada modul/algoritma baru? Kalau wajib, apa yang boleh dikerjakan dalam waktu skripsi, mengingat konsistensi dan projector tidak didukung data?
+2. Apakah solusi harus mengungguli satu frame, atau cukup memulihkan ReStraV dengan keterbatasan yang dilaporkan?
+3. Apakah hasil negatif yang rancangannya kuat (konsistensi tidak membantu) diterima sebagai temuan?
+4. ReStraV tetap metode utama (alasan: sinyal urutan frame) atau detektor tampilan jadi utama dengan ReStraV pembanding?
+5. Dataset: DecepTIV cukup untuk seminar proposal, konfirmasi di CoCoVideo/dataset lain menyusul; batas minimum evaluasi yang diharapkan (generator, CRF, metrik, perangkat lunak).
+6. Aturan penggunaan AI di prodi, gaya sitasi, judul (sudah ada usulan kerja: evaluasi ketahanan ReStraV terhadap kompresi H.264 dan pengaruh augmentasi kompresi).
+
+**3. Peringatan jujur (siap ditanyakan penguji).**
+- "Itu augmentasi, bukan metode baru": benar; melatih dengan data terkompresi praktik umum (CAFRL, VINA, RPG; `docs/13`). Kontribusi yang bisa dibela: pengaturan terkontrol dan temuan terukur (penurunan, pemulihan, konsistensi tidak menambah, ReStraV di bawah satu frame). Jangan menyebut konsistensi atau projector sebagai solusi.
+- "Kenapa tidak satu frame saja?": satu frame lebih kuat di semua kondisi; jawaban jujur ada di `docs/08` §12 butir 3 dan keputusan nomor 4 di atas.
+- Batas klaim: bukan konfirmasi eksternal; satu dataset (tiga topik), dua generator terbuka, 256 px; ID sumber tidak ada sehingga kebocoran tingkat sumber masih mungkin; hanya 23 rantai/19 blok sebagai unit bootstrap (CI kasar); dua penyimpangan kecil dari pra-registrasi diungkap di `docs/18` §7; lintas-Veo3 tetap eksploratif dan tidak diulang di B.
+- Literatur: pencarian baru di arXiv/alphaXiv; "dalam pencarian kami belum ditemukan", bukan "pertama".
+- Seminar proposal membahas rencana, bukan hasil; rencana yang koheren: masalah terukur (−0,204 di CRF 45), solusi sadar-kompresi (+0,113), pembanding satu frame, rujukan di `docs/13`.
