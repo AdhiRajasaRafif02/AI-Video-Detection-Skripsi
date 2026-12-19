@@ -52,3 +52,10 @@ Hanya ReStraV melewati δ = 0,03. Perbaikan sadar-kompresi pada detektor satu fr
 
 ## 5. Yang belum diketahui
 Angka persis di tabel yang tidak dikutip di atas (Tabel lain di tiap paper) belum diperiksa `[cek PDF]`; apakah ada karya yang lebih dekat di luar indeks arXiv; apakah dosen menyetujui pergeseran metode dari ReStraV ke detektor tingkat frame.
+
+## 6. Koreksi dan pembaruan (19 Des 2026, sore; teks di atas dibiarkan sebagai jejak)
+Hasil uji terdaftar `docs/14` mengubah dua hal di §4:
+1. **Solusi yang didukung data adalah melatih dengan salinan terkompresi, bukan suku konsistensi.** Pada CRF 45 (tidak pernah dipakai melatih), augmentasi-saja memulihkan +0,115 dan konsistensi menambah hanya +0,0045 [+0,0027; +0,0062] di atas itu (docs/14 §7). Catatan `[cek PDF]` soal DCPT terjawab untuk kasus ReStraV: kontrol augmentasi-saja menjelaskan hampir semuanya.
+2. **Jawaban "satu frame hampir tidak perlu diperbaiki" (ruang ≈ 0,01) hanya berlaku di CRF 35.** Di CRF 45 satu frame turun −0,082 [−0,099; −0,064] (dalam-gabungan) dan melatih dengan salinan terkompresi tidak membantunya (+0,004; lintas-Veo3 −0,023). Jawaban yang jujur atas "kenapa tidak satu frame saja?": satu frame tetap lebih kuat di semua kondisi yang diuji (CRF 45: 0,851 vs 0,751), jadi ReStraV tidak bisa dipertahankan dengan alasan akurasi; alasannya harus lain (mis. membaca sinyal urutan frame, G2) dan keputusannya ada pada dosen.
+Risiko kebaruan: melatih dengan data terkompresi adalah praktik umum (CAFRL, VINA; RPG menyerukannya). Kontribusi yang bisa dipertahankan hanya pengaturannya (fitur lintasan DINOv2 beku, video AI penuh, CRF bertingkat, kontrol jalan pintas) dan temuan bahwa konsistensi nyaris tidak menambah di atas augmentasi-saja untuk fitur lintasan; tulis "dalam pencarian kami belum ditemukan", bukan "belum pernah dilakukan".
+
