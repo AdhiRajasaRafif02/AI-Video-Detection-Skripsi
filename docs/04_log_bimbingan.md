@@ -112,3 +112,6 @@ Lihat tabel kronologi di `docs/00_KONTEKS_DAN_PROGRES.md` Bagian 4. Ringkasnya: 
 
 ## 19 Desember 2026 (siang) — Uji konsistensi berpasangan (docs/14)
 - Mahasiswa menyetujui jalan (dataset lain boleh menyusul; seminar proposal membahas rencana, bukan hasil). Aturan di-commit sebelum encode CRF 45. Hasil: melatih ReStraV dengan salinan terkompresi memulihkan ≈ +0,12 AUROC di CRF 45 (dalam-gabungan 0,631 → 0,751), tetapi hampir semuanya dari augmentasi-saja; suku konsistensi hanya +0,0045. ReStraV tetap jauh di bawah satu frame (0,751 vs 0,851). Status kandidat; belum dibahas dengan dosen.
+
+## 19 Desember 2026 (sore) — Bahan bimbingan diperbarui
+- `docs/08` §12 menggantikan §11 (usang): hasil terukur sampai docs/14, lima keputusan untuk dosen (ReStraV tetap utama atau tidak, bingkai solusi, dataset, grid CRF, aturan AI/judul), dan peringatan penguji. Bimbingan berikutnya: minggu depan.

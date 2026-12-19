@@ -150,7 +150,7 @@ Dari pedoman di zip `Seminar_proposal_rafif` (ringkasan, bukan salinan; lokasi =
 
 ---
 
-## 11. Bahan bimbingan (satu halaman, untuk mahasiswa)
+## 11. Bahan bimbingan (satu halaman, untuk mahasiswa) — versi 18 Des, USANG: digantikan §12 (19 Des)
 
 **Sudah ada (nyata):** ReStraV direproduksi pada ComGenVid: B0 bersih AUROC 0,835 ± 0,003 (5 seed, split tetap berkelompok per YouTube ID); B0-CLS 0,776 ± 0,003. Probe: metadata teknis saja memisahkan kelas pada AUROC 1,000 (FPS + durasi + frame), tetapi B0 tetap 0,81–0,87 pada subset dengan FPS atau resolusi dicocokkan. Pilot H1 berjalan (CRF 0–40, split test, aturan keputusan dikunci sebelum hasil, `docs/07`).
 
@@ -162,3 +162,28 @@ Dari pedoman di zip `Seminar_proposal_rafif` (ringkasan, bukan salinan; lokasi =
 5. Judul.
 
 **Peringatan jujur untuk dibawa:** H1 belum terbukti (hasil pilot menyusul); paragraf kebaruan belum bisa ditulis sebelum pencarian literatur yang lebih luas daripada tiga karya yang sudah dibaca (MTOR, Cakiroglu, Michels); baseline B0 (CLS+patch) tidak sebanding dengan projector berbasis CLS sehingga B0-CLS dipakai sebagai pembanding.
+
+## 12. Bahan bimbingan versi 19 Desember 2026 (satu halaman, untuk mahasiswa; menggantikan §11)
+
+Status: ringkasan hasil nyata dan keputusan yang diminta. Semua usulan di bawah **belum disetujui dosen**; dataset DecepTIV juga usulan.
+
+**1. Yang sudah diukur (nyata; aturan dikunci sebelum hasil, lokasi di dokumen).**
+- ComGenVid: ReStraV (B0) AUROC 0,835; metadata teknis saja 1,000 dan CLS satu frame ≈ 0,99 (tampilan memisahkan kelas). H1 (latih bersih, uji terkompresi) tidak konklusif: datar sampai CRF 30, turun −0,039 di CRF 40 (`docs/07`, `HASIL.md` Run 5–6).
+- DecepTIV (isi dicocokkan, tiga topik): lintas-generator (Veo3) ReStraV 0,687–0,714, satu frame 0,88; sinyal urutan frame ada (+0,09 saat diacak) (`docs/10`, `docs/11`).
+- Setelah semua video disamakan (256 px, 24 fps, 60 frame, H.264): ReStraV yang dilatih bersih turun −0,090 di CRF 35 dan **−0,204 di CRF 45** (dalam-gabungan) (`docs/12`, `docs/14`).
+- **Solusi yang diuji:** melatih ReStraV dengan salinan terkompresi memulihkan ≈ +0,12 di CRF 45 (0,631 → 0,751); suku konsistensi ala DCPT hanya menambah +0,0045 di atas itu. ReStraV tetap di bawah satu frame (0,751 vs 0,851) (`docs/14` §7).
+
+**2. Keputusan yang diminta dari dosen.**
+1. **Apakah ReStraV tetap metode utama?** Satu frame (DINOv2 CLS) lebih kuat di semua kondisi yang diuji, termasuk CRF 45. Pilihan: (a) ReStraV tetap utama dengan alasan membaca sinyal urutan frame, satu frame sebagai kontrol wajib; (b) detektor tampilan jadi metode utama dan ReStraV pembanding.
+2. **Bingkai solusi:** "pelatihan sadar-kompresi (pasangan asli vs H.264)" dengan konsistensi sebagai varian yang diuji; rujukan CAFRL (2608.28685), VINA (2605.21977), DCPT (2604.10102), RPG (2611.14941), lokasi di `docs/13`.
+3. **Dataset:** DecepTIV (sudah diunduh sebagian: Real, Hunyuan, Open-Sora, Veo3-T2V) dan konfirmasi di dataset lain (CoCoVideo, perlu permintaan akses) atau generator DecepTIV lain.
+4. **Grid CRF:** yang sudah dipakai: 0, 35, 45 (256 px); CRF 23 sebagai pengaturan umum belum diuji.
+5. Aturan penggunaan AI di prodi; gaya sitasi; judul.
+
+**3. Peringatan jujur (siap ditanyakan penguji).**
+- "Itu augmentasi, bukan metode baru": melatih dengan data terkompresi sudah praktik umum (CAFRL, VINA, RPG). Kontribusi yang bisa dibela: pengaturan (fitur lintasan DINOv2 beku, video AI penuh, CRF bertingkat, kontrol jalan pintas) dan temuan bahwa konsistensi nyaris tidak menambah di atas augmentasi-saja untuk fitur lintasan. Tulis "dalam pencarian kami belum ditemukan", bukan "belum pernah dilakukan"; pencarian literatur lebih luas (Google Scholar, IEEE, ACM, prosiding) belum dilakukan.
+- "Kenapa tidak satu frame saja?": satu frame lebih kuat; jawaban harus berasal dari keputusan dosen di nomor 1.
+- Semua hasil DecepTIV berstatus **kandidat**: data uji 418 pasangan sudah pernah dilihat, satu generator uji lintas (Veo3), 256 px, CRF 45 sangat berat dan tidak sebanding langsung dengan H1 ComGenVid; CI hanya mengacak pasangan uji (tidak mencakup variasi antar seed). Biaya pada video bersih ≈ −0,02.
+- Projector (P3) belum pernah diuji sebagai model terlatih; hasil `docs/09` menunjukkan model yang membaca lintasan CLS mendapat 0,995 karena tampilan, bukan gerak (klaim dicabut).
+- Seminar proposal membahas rencana, bukan hasil (menurut mahasiswa); rencana yang koheren: masalah terukur (−0,090 di CRF 35, −0,204 di CRF 45), metode sadar-kompresi, rujukan, pembanding satu frame.
+
