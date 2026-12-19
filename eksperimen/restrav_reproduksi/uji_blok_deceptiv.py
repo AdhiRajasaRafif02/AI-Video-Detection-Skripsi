@@ -146,9 +146,20 @@ def main():
     dt = man[te].copy()
     dt["kat"] = dt.pair_id.str.split("/").str[0]
     dt["nomor"] = dt.pair_id.str.split("/").str[1].astype(int)
-    grupos = {"pasangan": [v.index.values for _, v in dt.groupby("pair_id")]}
-    for W in (30, 60):
-        grupos[f"blok{W}"] = [v.index.values for _, v in dt.groupby([dt.kat, dt.nomor // W])]
+    # AMANDEMEN (sebelum ada angka B; docs/18 s4a): unit bootstrap primer = rantai nomor selisih <= 5 (seperti paket A);
+    # sensitivitas = blok peran lebar 30 (hanya ~19 unit: kasar) dan pasangan.
+    blok_id, nb = {}, 0
+    for k, g in dt.groupby("kat"):
+        prev = None
+        for n in sorted(set(g.nomor)):
+            if prev is None or n - prev > 5:
+                nb += 1
+            blok_id[(k, n)] = nb
+            prev = n
+    dt["rantai"] = [blok_id[(k, n)] for k, n in zip(dt.kat, dt.nomor)]
+    grupos = {"pasangan": [v.index.values for _, v in dt.groupby("pair_id")],
+              "rantai": [v.index.values for _, v in dt.groupby("rantai")],
+              "blok30": [v.index.values for _, v in dt.groupby([dt.kat, dt.nomor // 30])]}
     print({k: len(v) for k, v in grupos.items()}, flush=True)
     sets = {"dalam_gabungan": ["HunyuanVideo", "Open-Sora"], "dalam_Hunyuan": ["HunyuanVideo"], "dalam_OpenSora": ["Open-Sora"]}
 
@@ -211,9 +222,9 @@ def main():
     print("\n=== ATURAN TERDAFTAR (uji dalam_gabungan, CRF 45) ===")
     for jenis, kind in (("PB1 A1-A0", "pos"), ("PB2 A0 crf45-crf0", "neg"), ("PB3 A1-M1c", "neg")):
         r = ks[(ks.jenis == jenis) & (ks.uji == "dalam_gabungan")].iloc[0]
-        o30, o60 = ok(r, kind, "blok30"), ok(r, kind, "blok60")
-        status = "TERKONFIRMASI" if (o30 and o60) else ("TIDAK TAHAN (gagal di blok 60)" if o30 else "TIDAK TERKONFIRMASI (tidak konklusif atau berlawanan)")
-        print(f"{jenis}: selisih {r.selisih:+.4f}; CI blok30 [{r.ci_blok30_bawah:+.4f}; {r.ci_blok30_atas:+.4f}]; blok60 [{r.ci_blok60_bawah:+.4f}; {r.ci_blok60_atas:+.4f}]; pasangan [{r.ci_pasangan_bawah:+.4f}; {r.ci_pasangan_atas:+.4f}] -> {status}")
+        oR, o30 = ok(r, kind, "rantai"), ok(r, kind, "blok30")
+        status = "TERKONFIRMASI" if (oR and o30) else ("TIDAK TAHAN (gagal pada blok peran 30, hanya ~19 unit)" if oR else "TIDAK TERKONFIRMASI (tidak konklusif atau berlawanan)")
+        print(f"{jenis}: selisih {r.selisih:+.4f}; CI rantai [{r.ci_rantai_bawah:+.4f}; {r.ci_rantai_atas:+.4f}]; blok30 [{r.ci_blok30_bawah:+.4f}; {r.ci_blok30_atas:+.4f}]; pasangan [{r.ci_pasangan_bawah:+.4f}; {r.ci_pasangan_atas:+.4f}] -> {status}")
     pd.set_option("display.width", 250)
     print(pd.DataFrame([{"metode": m, "uji": s, "level": lv, "auroc": v} for (m, s, lv), v in titik.items()]).pivot_table(index=["metode", "uji"], columns="level", values="auroc").round(4))
     print(ks.round(4).to_string(index=False))
