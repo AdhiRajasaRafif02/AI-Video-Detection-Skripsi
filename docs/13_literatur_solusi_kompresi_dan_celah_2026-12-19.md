@@ -22,16 +22,33 @@ Sudah dikenal sebelumnya (CLAUDE.md): MTOR (H.264 QP), Cakiroglu dkk. (CRF 23), 
 ## 3. Celah (dalam pencarian ini, bukan klaim "pertama")
 Dalam kueri di atas **tidak ditemukan** karya yang menggabungkan: (a) fitur beku DINOv2 pada **video yang sepenuhnya dihasilkan AI**, (b) **pasangan asli vs versi H.264 dengan CRF bertingkat** sebagai pelatihan konsistensi, (c) **kontrol jalan pintas** (metadata, satu frame, urutan frame diacak, wadah diseragamkan), dan (d) perbandingan terhadap ReStraV. Pencarian lebih luas wajib dilakukan sebelum celah ini ditulis di Bab 1.
 
-## 4. Usulan arah (belum disetujui)
-**Metode:** detektor tingkat frame di atas DINOv2 beku (kepala linear/MLP kecil, boleh dalam bentuk projector), diperluas dengan **pelatihan konsistensi berpasangan asli-vs-H.264 ala DCPT**, dengan skor video = rata-rata skor beberapa frame. ReStraV (B0) dipertahankan sebagai **pembanding dan objek analisis**; pelatihan pada video terkompresi (B1) sebagai kontrol sederhana.
+## 4. Usulan arah (belum disetujui; direvisi setelah memeriksa ruang perbaikan, jejak versi awal ada di commit `b363c33`)
 
-**Peringatan jujur dari data kita sendiri (docs/11, docs/12):**
-- Untuk **satu frame**, melatih pada CRF 35 hampir tidak lebih baik daripada transfer dari video bersih (dalam-gabungan 0,888 vs 0,882; Veo3 0,852 vs 0,841). Jadi ruang perbaikan oleh pelatihan sadar-kompresi pada detektor tampilan **kecil (≈0,01) pada pengaturan ini**; DCPT mendapat gain besar karena baseline-nya runtuh (86→52 pada JPEG QF30), sedangkan baseline kita tidak runtuh.
-- Ruang perbaikan terbesar ada pada ReStraV (±0,08 pada dalam-gabungan), tetapi hasilnya tetap di bawah satu frame.
-- Penurunan terbesar yang terukur pada satu frame adalah −0,047 (CRF 35, 256 px). Kondisi lebih berat (CRF 40–51, resolusi lebih rendah, rantai re-encode ala RPG) **belum diuji**; di sanalah konsistensi berpasangan baru mungkin berarti. Ini harus diuji dengan pra-registrasi, bukan diasumsikan.
-- Belum ada hasil terdaftar untuk metode ini. Semua angka satu frame di atas berasal dari baseline, bukan dari metode yang dirancang dan dikunci lebih dulu.
+**Ruang perbaikan (headroom) dari data sendiri (deskriptif; tiap baris membandingkan dua model berbeda: dilatih pada CRF 35 dan diuji CRF 35 [docs/11 §8], dikurangi dilatih bersih lalu diuji CRF 35 [docs/12 §6]):**
 
-**Usulan eksperimen berikutnya (butuh pra-registrasi baru dan izin):** (1) tambah kondisi kompresi lebih berat (mis. CRF 45 dan 51) pada data DecepTIV seragam yang sudah ada (±1,5 jam per kondisi); (2) bandingkan satu frame bersih-latih, B1, dan konsistensi berpasangan (DCPT-gaya) di semua CRF; (3) konfirmasi di dataset lain (CoCoVideo) sebelum klaim apa pun.
+| Metode | dalam-gabungan | lintas-Veo3 |
+|---|---|---|
+| Satu frame | 0,888 − 0,882 = **0,005** | 0,852 − 0,841 = **0,010** |
+| Fusi | 0,895 − 0,887 = 0,008 | 0,860 − 0,846 = 0,014 |
+| **ReStraV (B0)** | 0,829 − 0,746 = **0,083** | 0,745 − 0,681 = **0,064** |
+
+Hanya ReStraV melewati δ = 0,03. Perbaikan sadar-kompresi pada detektor satu frame punya langit-langit ≈ 0,01 pada pengaturan ini, jadi menjadikannya solusi utama mengulang masalah H1/projector (solusi untuk penurunan yang nyaris tidak ada).
+
+**Usulan utama (selaras dengan arah yang disepakati mahasiswa dan topik yang sudah disetujui):**
+- **Metode dasar:** ReStraV (Internò dkk., NeurIPS 2025).
+- **Masalah terukur (terdaftar):** ReStraV yang dilatih pada video bersih turun jelas pada CRF 35, −0,090 [−0,118; −0,061] pada dalam-gabungan (`docs/12` R1). Pada Veo3 tidak konklusif.
+- **Solusi yang diuji:** pelatihan konsistensi berpasangan asli-vs-H.264 pada fitur ReStraV/projector (ide P3, kini punya rujukan: DCPT, arXiv 2604.10102, §III-B Pers. 3–5).
+- **Langit-langit yang harus dikatakan terang-terangan:** paling baik, perbaikan mengembalikan ReStraV mendekati tingkat bersihnya (0,835 dalam-gabungan; 0,714 Veo3). Ia **tidak** mengangkat ReStraV di atas satu frame. Satu frame menjadi kontrol yang dilaporkan, dan penguji akan bertanya "kenapa tidak satu frame saja?". Jawaban jujur: satu frame nyaris tidak perlu diperbaiki (ruang ≈ 0,01, itu sendiri temuan), sedangkan ReStraV membaca sinyal urutan frame yang nyata (G2) dan penurunannya bisa diperbaiki.
+
+**Catatan sebelum DCPT dikutip di Bab 2 `[cek PDF]`:** pada Pers. 3 DCPT, CE tampilan terdegradasi ikut dalam L_cls, sehingga baris Tabel II dengan λ = 0 mungkin hanya augmentasi; baseline Tabel I (52,3 pada JPEG QF30) tampak dilatih bersih. Bila benar, +9 poin DCPT bercampur antara augmentasi dan konsistensi. Karena itu setiap uji yang didaftarkan wajib menyertakan kontrol **CE bersih + CE CRF 35 tanpa suku konsistensi**.
+
+**Syarat pra-registrasi berikutnya (belum dijalankan):**
+1. Kontrol augmentasi-saja di samping B0 dan B1.
+2. Uji pada tingkat kompresi yang **tidak dipakai melatih** (mis. CRF 45: encode baru ±1,5 jam). Tanpa itu "solusi" hanya berarti dilatih pada kondisi uji.
+3. Hasil berstatus "kandidat" saja, karena 418 pasangan uji sudah pernah dilihat; konfirmasi butuh generator lain (unduhan, perlu izin) atau CoCoVideo.
+4. Versi murah di berkas h5 yang ada: MLP 21 fitur dengan CE(bersih) + CE(CRF 35) + λ·KL simetris (stop-gradient pada sisi bersih); dalam ablasi DCPT, konsistensi prediksi saja adalah varian terkuat.
+
+**Pembanding yang tetap dilaporkan:** detektor satu frame (DINOv2 beku), B1 (latih pada video terkompresi). Pengayaan detektor tingkat frame (rata-rata beberapa frame, kepala projector) hanya sebagai kontrol, bukan klaim.
 
 ## 5. Yang belum diketahui
 Angka persis di tabel yang tidak dikutip di atas (Tabel lain di tiap paper) belum diperiksa `[cek PDF]`; apakah ada karya yang lebih dekat di luar indeks arXiv; apakah dosen menyetujui pergeseran metode dari ReStraV ke detektor tingkat frame.
