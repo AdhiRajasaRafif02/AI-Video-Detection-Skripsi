@@ -253,3 +253,10 @@ Lintas-Veo3 AUROC [CI95]; mentah (docs/10) → seragam CRF 0 → seragam CRF 35:
 - fusi M6: 0,880 [0,857; 0,902] → 0,860 [0,835; 0,884]; fusi-acak M7: 0,880 → 0,853
 
 Keputusan menurut docs/11 §4: Q1 netral (0,557 < 0,90); Q2 tampilan generator, bukan wadah (ΔM1 = −0,006 [−0,010; −0,002]); G1′ terpenuhi, G2′ terpenuhi, **G3′ gagal** di kedua kondisi (M2′ − M1′ = −0,168 dan −0,107, CI atas < 0); **Q4 fusi gagal** (M6 − M1′: gagal di CRF 0, terpenuhi tipis di CRF 35 dengan CI bawah +0,0001; M6 − M7 gagal di kedua kondisi; aturan butuh keduanya di kedua kondisi); Q5: B0 tahan (Δ lintas-Veo3 +0,031, dalam-gabungan −0,006; **dilatih dan diuji pada kondisi yang sama; transfer latih-bersih → uji-terkompresi belum diuji di DecepTIV**), satu frame dan fusi tidak tahan (Δ −0,02 sampai −0,04). Cabang: "G3′ gagal dan Q4 gagal" → bingkai ulang sebagai evaluasi terkontrol, bawa ke dosen. Rincian dan batasan: `docs/11` §8. Berkas tabel di `D:\Skripsi\data\hasil\deceptiv_seragam_crf00\`, `...crf35\`, dan dua CSV pembanding.
+
+## Run 9 — Transfer latih CRF 0 → uji CRF 35, DecepTIV seragam (docs/12; 19 Des 2026)
+Hasil nyata; aturan di-commit sebelum hasil (`0d6f034`); satu kali jalan. Tidak ada encode/ekstraksi baru. Δ transfer = AUROC(uji CRF 35) − AUROC(uji CRF 0), model dilatih pada CRF 0.
+- dalam-gabungan: satu frame −0,047 [−0,058; −0,036]; **B0 −0,090 [−0,118; −0,061]**; fusi −0,049 [−0,060; −0,038]: semuanya "turun jelas" (CI atas < −0,03).
+- lintas-Veo3: satu frame −0,041 [−0,055; −0,027]; B0 −0,033 [−0,068; +0,001]; fusi −0,034 [−0,048; −0,020]: tidak konklusif.
+- R2 (G3″): M2 − M1 lintas-Veo3 uji CRF 35 = −0,161 [−0,201; −0,115] → tidak terpenuhi. R3 (G2″): M2 − M3 = +0,085 [+0,039; +0,133] → terpenuhi (Hunyuan hampir hilang +0,004; Open-Sora +0,121).
+- Deskriptif: model dilatih pada CRF 35 (Run 8) memulihkan sebagian besar penurunan B0 (dalam-gabungan 0,746 → 0,829) tetapi tidak satu frame; hipotesis untuk B1, belum diuji terdaftar. Rincian: `docs/12` §6.

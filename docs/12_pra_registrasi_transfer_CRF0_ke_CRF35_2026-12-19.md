@@ -26,3 +26,27 @@ Status: **usulan asisten; mahasiswa menyetujui dijalankan (pesan 19 Des: "Ya, ja
 
 ## 5. Batasan sebelum hasil
 Satu tingkat kompresi (CRF 35), satu uji lintas-generator (Veo3), dua generator latih, dataset usulan belum disetujui dosen; jejak kompresi lama di piksel tidak hilang (docs/11 §5); selisih yang tidak melewati ambang tidak diberi kesimpulan kuat.
+
+## 6. Hasil (dijalankan 19 Des 2026 setelah aturan di-commit `0d6f034`; satu kali jalan, tanpa perubahan)
+Latih pada CRF 0, uji pada CRF 0 dan CRF 35 (video test sama). AUROC [CI95 bootstrap pair_id, 2.000×]; tabel lengkap di `D:\Skripsi\data\hasil\deceptiv_transfer\` (auroc.csv, selisih.csv, log.txt; di luar repo).
+
+| Metode | Set uji | uji CRF 0 | uji CRF 35 | Δ transfer (35 − 0) | Keputusan R1 |
+|---|---|---|---|---|---|
+| M1 satu frame | dalam-gabungan | 0,929 | 0,882 | −0,047 [−0,058; −0,036] | turun jelas |
+| M2 B0 | dalam-gabungan | 0,835 | 0,746 | −0,090 [−0,118; −0,061] | **turun jelas** |
+| M6 fusi | dalam-gabungan | 0,936 | 0,887 | −0,049 [−0,060; −0,038] | turun jelas |
+| M1 satu frame | lintas-Veo3 | 0,882 | 0,841 | −0,041 [−0,055; −0,027] | tidak konklusif |
+| M2 B0 | lintas-Veo3 | 0,714 | 0,681 | −0,033 [−0,068; +0,001] | tidak konklusif |
+| M6 fusi | lintas-Veo3 | 0,880 | 0,846 | −0,034 [−0,048; −0,020] | tidak konklusif |
+
+- **R2 (G3″) tidak terpenuhi:** M2 − M1 lintas-Veo3 pada uji CRF 35 = −0,161 [−0,201; −0,115]. Satu frame tetap jauh di atas ReStraV setelah transfer.
+- **R3 (G2″) terpenuhi:** M2 − M3 lintas-Veo3 pada uji CRF 35 = +0,085 [+0,039; +0,133] (dalam-gabungan +0,062 [+0,025; +0,102]). Sinyal urutan frame masih ada, tetapi menyusut dari +0,130 (uji CRF 0). Deskriptif per generator: pada Hunyuan selisih M2 − M3 di CRF 35 hanya +0,004 [−0,042; +0,051] (hampir hilang), pada Open-Sora +0,121 [+0,080; +0,167].
+- Dilaporkan tanpa keputusan: M3 (B0-acak) tidak turun saat transfer (dalam-gabungan +0,017 [−0,001; +0,033]); M6 − M1 dan M6 − M7 pada uji CRF 35 lintas-Veo3 +0,004 [−0,004; +0,013] dan +0,006 [−0,002; +0,015]: fusi tetap tidak menambah (status Q4 docs/11 tidak berubah).
+
+**Cabang peta keputusan (§4):** "M2 turun jelas" berlaku pada dalam-gabungan (ketahanan ReStraV tidak bertahan pada transfer); pada lintas-Veo3 semua metode tidak konklusif. Cabang "M2 tahan dan M1 turun jelas" **tidak** berlaku: satu frame juga turun jelas pada dalam-gabungan, dan besarnya (−0,047) lebih kecil daripada B0 (−0,090). Selisih kedua penurunan itu tidak diuji secara terdaftar; hanya deskriptif.
+
+**Pembanding deskriptif dengan model yang dilatih pada CRF 35 (docs/11 §8; bukan uji, model berbeda):** B0 dalam-gabungan 0,829 (latih-uji CRF 35) vs 0,746 (transfer); B0 lintas-Veo3 0,745 vs 0,681; satu frame dalam-gabungan 0,888 vs 0,882 dan lintas-Veo3 0,852 vs 0,841. Jadi melatih pada video terkompresi memulihkan sebagian besar penurunan B0 (±0,08 pada dalam-gabungan) tetapi hampir tidak mengubah satu frame. Ini **hipotesis yang konsisten dengan B1 (latih pada video terkompresi), belum diuji secara terdaftar**; uji formalnya butuh pra-registrasi baru.
+
+**Arti (fakta terukur):** (1) dengan data DecepTIV yang diseragamkan, ReStraV yang dilatih pada video bersih turun saat diuji pada CRF 35 (dalam-gabungan −0,090), berbeda dari ComGenVid (H1: datar sampai CRF 30, turun hanya di CRF 40); (2) ReStraV turun lebih banyak daripada satu frame, tetapi satu frame tetap jauh lebih kuat; (3) sinyal urutan frame bertahan di generator Open-Sora tetapi hampir hilang di Hunyuan pada transfer.
+
+**Batasan:** satu tingkat kompresi, satu generator uji lintas (Veo3, CI lebar sehingga tidak konklusif), hanya dua generator latih, dataset usulan belum disetujui dosen, jejak kompresi lama di piksel tidak hilang (docs/11 §5); perbedaan antara penurunan B0 dan satu frame dan perbandingan dengan model latih-CRF 35 bersifat deskriptif.

@@ -102,3 +102,7 @@ Lihat tabel kronologi di `docs/00_KONTEKS_DAN_PROGRES.md` Bagian 4. Ringkasnya: 
 - Aturan (docs/11) dan skrip di-commit sebelum encode (`3a6e58e`). 4.066 video × CRF 0/35 diproses, 0 gagal (±1,5 jam encode+ekstraksi per kondisi).
 - **Hasil:** metadata 0,995 → 0,656 lintas-Veo3 (jalan pintas wadah netral); satu frame 0,882 / 0,852 (tidak turun setelah wadah disamakan); B0 0,714 / 0,745; G3′ gagal; fusi (Q4) gagal; B0 tahan CRF 35 (dilatih dan diuji pada kondisi sama; transfer latih-bersih → uji-terkompresi belum diuji), satu frame turun 0,03–0,04. Detail `docs/11` §8, `HASIL.md` Run 8.
 - Keputusan menurut aturan terkunci: skripsi dibingkai ulang sebagai evaluasi terkontrol; dibawa ke bimbingan minggu depan. Tidak ada percobaan tambahan tanpa pra-registrasi baru dan izin mahasiswa. Dataset DecepTIV tetap usulan, belum disetujui dosen.
+
+## 19 Desember 2026 (siang) — Uji transfer latih CRF 0 → uji CRF 35 (docs/12)
+- Mahasiswa menyetujui ("Ya, jalankan"). Aturan dan skrip di-commit sebelum hasil (`0d6f034`); satu kali jalan.
+- **Hasil:** dalam-gabungan B0 −0,090 [−0,118; −0,061] (turun jelas), satu frame −0,047 (turun jelas), fusi −0,049; lintas-Veo3 semua tidak konklusif. Satu frame tetap jauh di atas B0 (−0,161); sinyal urutan frame bertahan (+0,085). Berbeda dari ComGenVid (H1 datar sampai CRF 30). Deskriptif: latih pada CRF 35 memulihkan sebagian besar penurunan B0, hipotesis B1 belum diuji terdaftar. Detail `docs/12` §6, `HASIL.md` Run 9.
