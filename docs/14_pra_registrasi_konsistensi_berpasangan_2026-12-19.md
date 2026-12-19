@@ -39,6 +39,8 @@ Semua pada CRF 45 kecuali dinyatakan lain; "terpenuhi" bila CI bawah > 0 (atau a
 Data uji 418 pasangan sudah pernah dilihat (docs/10–12); latih hanya dua generator; satu uji lintas generator (Veo3); resolusi 256 px; CRF 45 dibuat dengan prosedur yang sama (sumber lama jejak kompresi tetap ada, docs/11 §5); tiga nilai λ saja; hasil berstatus kandidat.
 
 ## 7. Hasil (19 Des 2026; satu kali jalan, aturan §4 tidak diubah)
+
+> **[Diperbarui malam 19 Des 2026, docs/18 §7]** Efek konsistensi +0,0045 pada split lama **tidak bereplikasi sebagai efek yang pasti** pada blok klip baru (A2 − A1 = +0,0014, CI melintasi nol). Bacaan aman: suku konsistensi tidak terbukti berguna; solusi yang terkonfirmasi = melatih dengan salinan terkompresi. Teks di bawah dipertahankan sebagai jejak.
 Berkas mentah: `D:\Skripsi\data\hasil\deceptiv_konsistensi\` (`auroc.csv`, `selisih.csv`, `konfigurasi.json`, `log.txt`). Encode CRF 45: 4.066/4.066 berhasil; ekstraksi fitur: 4.066 berhasil, 0 gagal. λ terpilih dari val = **0,1** (AUROC val: 0,1 → 0,835; 1 → 0,828; 10 → 0,764), yaitu nilai terkecil di grid.
 
 AUROC (test, titik estimasi; CI95 lengkap di `auroc.csv`):
