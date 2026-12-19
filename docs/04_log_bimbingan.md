@@ -121,3 +121,6 @@ Lihat tabel kronologi di `docs/00_KONTEKS_DAN_PROGRES.md` Bagian 4. Ringkasnya: 
 
 ## 19 Desember 2026 (malam) — Ringkasan untuk brainstorming dengan ChatGPT (docs/15)
 - Mahasiswa meminta brainstorming dengan ChatGPT Plus miliknya; dipilih Cara A (mahasiswa menyalin ringkasan dan jawaban). Ringkasan tanpa nama/kampus, memuat angka hasil sendiri; disarankan Temporary Chat; catatan Pedoman UI §4.1 butir 8. Jawaban ChatGPT wajib diverifikasi (rujukan, kecocokan dengan docs/11–14) sebelum dipakai.
+
+## 19 Desember 2026 (malam) — Jawaban ChatGPT diperiksa (docs/16)
+- Mahasiswa membawa jawaban ChatGPT atas ringkasan docs/15. Diverifikasi dan dikritik di `docs/16`: rujukan DecepTIV benar, ReStraV nyata (URL prosiding tidak dibuka); sebagian besar usulan sudah ada di docs/11–14; 8 butir "belum diketahui" dijawab dari data; usulan murah baru (rata-rata 24 frame tanpa urutan, transfer Hunyuan↔Open-Sora) belum dijalankan dan butuh pra-registrasi + izin. Tidak ada eksperimen baru.

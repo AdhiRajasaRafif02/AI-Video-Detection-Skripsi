@@ -529,3 +529,6 @@ Setelah ComGenVid terbukti terpisah oleh tampilan satu frame (≈ 0,99) dan meta
 
 ## 22. Pembaruan 19 Desember 2026 (sore): pilihan berbasis codec dibaca (docs/13 §7)
 - CoDe (2611.22996), VAE Rhythm (2611.21114), Phantom (2612.06432) dibaca. Tidak ada yang cocok sebagai metode utama (sinyal bitstream terhapus oleh encode biasa; detektor vektor gerak rapuh terhadap pengaturan encoder; VAE Rhythm melemah pada kompresi kuat dan butuh resolusi/fps asli). VAE Rhythm hanya kandidat uji kelayakan pendamping setelah bimbingan, dengan gerbang di docs/13 §7. Bukti independen: ReStraV lemah di benchmark lain, probe linear CLIP kuat (protokol bukan asli); dibawa sebagai peringatan di docs/08 §12. Belum ada eksperimen.
+
+## 23. Pembaruan 19 Desember 2026 (malam): tanggapan atas brainstorming eksternal (docs/16)
+- Jawaban ChatGPT atas ringkasan docs/15 diperiksa: kerangka (ReStraV + augmentasi kompresi + audit + kontrol satu frame) cocok dengan docs/11–14; kontrol multi-frame tanpa urutan dan transfer antar-generator dalam subset adalah tambahan murah yang belum dijalankan. Keterbatasan yang diakui: tidak ada sumber uji tak-terlihat di DecepTIV, CI sedikit optimistis karena klip berurutan berkorelasi, penyetelan tidak simetris. Belum ada eksperimen baru.
