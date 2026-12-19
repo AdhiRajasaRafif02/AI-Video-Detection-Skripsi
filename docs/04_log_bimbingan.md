@@ -109,3 +109,6 @@ Lihat tabel kronologi di `docs/00_KONTEKS_DAN_PROGRES.md` Bagian 4. Ringkasnya: 
 
 ## 19 Desember 2026 (sore) — Literatur solusi kompresi (docs/13)
 - Mahasiswa menegaskan arah: metode untuk mendeteksi video AI dan video AI terkompresi, dengan solusi bila hasil kurang, harus ada referensi paper dan belum pernah dilakukan. Asisten mencari dan membaca karya terdekat (DCPT, VINA, CAFRL, RPG, Punctum, RA-Bench); celah tercatat sebagai "dalam pencarian ini tidak ditemukan", bukan klaim pertama. Usulan arah dan peringatan (ruang perbaikan kecil pada satu frame di CRF 35) di `docs/13`; belum disetujui.
+
+## 19 Desember 2026 (siang) — Uji konsistensi berpasangan (docs/14)
+- Mahasiswa menyetujui jalan (dataset lain boleh menyusul; seminar proposal membahas rencana, bukan hasil). Aturan di-commit sebelum encode CRF 45. Hasil: melatih ReStraV dengan salinan terkompresi memulihkan ≈ +0,12 AUROC di CRF 45 (dalam-gabungan 0,631 → 0,751), tetapi hampir semuanya dari augmentasi-saja; suku konsistensi hanya +0,0045. ReStraV tetap jauh di bawah satu frame (0,751 vs 0,851). Status kandidat; belum dibahas dengan dosen.

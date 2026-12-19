@@ -37,3 +37,32 @@ Semua pada CRF 45 kecuali dinyatakan lain; "terpenuhi" bila CI bawah > 0 (atau a
 
 ## 6. Batasan sebelum hasil
 Data uji 418 pasangan sudah pernah dilihat (docs/10–12); latih hanya dua generator; satu uji lintas generator (Veo3); resolusi 256 px; CRF 45 dibuat dengan prosedur yang sama (sumber lama jejak kompresi tetap ada, docs/11 §5); tiga nilai λ saja; hasil berstatus kandidat.
+
+## 7. Hasil (19 Des 2026; satu kali jalan, aturan §4 tidak diubah)
+Berkas mentah: `D:\Skripsi\data\hasil\deceptiv_konsistensi\` (`auroc.csv`, `selisih.csv`, `konfigurasi.json`, `log.txt`). Encode CRF 45: 4.066/4.066 berhasil; ekstraksi fitur: 4.066 berhasil, 0 gagal. λ terpilih dari val = **0,1** (AUROC val: 0,1 → 0,835; 1 → 0,828; 10 → 0,764), yaitu nilai terkecil di grid.
+
+AUROC (test, titik estimasi; CI95 lengkap di `auroc.csv`):
+
+| Metode | dalam-gabungan CRF 0 / 35 / **45** | lintas-Veo3 CRF 0 / 35 / **45** |
+|---|---|---|
+| A0 bersih | 0,835 / 0,746 / **0,631** | 0,714 / 0,681 / **0,569** |
+| A1 augmentasi-saja | 0,816 / 0,813 / **0,747** | 0,712 / 0,721 / **0,629** |
+| A2 konsistensi (λ=0,1) | 0,815 / 0,813 / **0,751** | 0,711 / 0,722 / **0,634** |
+| M1c satu frame, latih bersih | 0,929 / 0,882 / **0,847** | 0,882 / 0,841 / **0,790** |
+| M1a satu frame, latih CRF 0+35 | 0,916 / 0,887 / **0,851** | 0,840 / 0,803 / **0,767** |
+
+Penerapan aturan (dalam-gabungan kecuali disebut; CRF 45 yang tidak pernah dipakai melatih):
+- **D0 terpenuhi:** A0 turun **−0,204 [−0,241; −0,163]** dari CRF 0 ke CRF 45 (CI atas < −0,03). Satu frame (M1c) turun −0,082 [−0,099; −0,064]: ReStraV turun jauh lebih besar daripada satu frame di CRF 45.
+- **P2 terpenuhi:** A1 − A0 = +0,115 [+0,088; +0,143]; A2 − A0 = +0,120 [+0,092; +0,148]; lintas-Veo3 A2 − A0 = +0,065 [+0,035; +0,095].
+- **P1 terpenuhi secara formal, efek sangat kecil:** A2 − A1 = **+0,0045 [+0,0027; +0,0062]** (lintas-Veo3 +0,004 [+0,002; +0,007]); pada CRF 35 (terlihat saat melatih) −0,0001. Aturan P1 hanya mensyaratkan CI bawah > 0 dan **tidak punya ambang besaran** (kelemahan rancangan aturan; tidak diubah setelah hasil). Besarnya ≈ seperdelapan δ = 0,03, dan λ terpilih berada di ujung terkecil grid (λ=10 justru merugikan).
+- **P3 terpenuhi tipis:** A2 − A0 pada CRF 0 = −0,0206 [−0,0295; −0,0116] (CI bawah −0,0295 > −0,03). Ada biaya sekitar 0,02 pada video bersih (Hunyuan −0,015; Open-Sora −0,026; Veo3 −0,003).
+- **P4 tidak terpenuhi:** A2 − M1a = **−0,100 [−0,136; −0,065]**; lintas-Veo3 **−0,133 [−0,184; −0,085]**; A2 − M1c −0,096 [−0,133; −0,061]. ReStraV tidak melampaui satu frame.
+- Dilaporkan tanpa keputusan: A2 turun −0,064 [−0,094; −0,034] dari CRF 0 ke CRF 45 (masih turun jelas, CI atas −0,034), jadi sisa kesenjangan terhadap A0 bersih (0,835) di CRF 45 adalah −0,084. Ruang perbaikan satu frame M1a − M1c di CRF 45: +0,004 [−0,004; +0,011] (dalam-gabungan), −0,023 [−0,036; −0,012] (lintas-Veo3: augmentasi tidak membantu satu frame di Veo3).
+
+Cabang §5 (menurut aturan, formal): D0 ∧ P1 ∧ P2 ∧ P3 terpenuhi dan A2 − A0 > 0 pada lintas-Veo3 → **konsistensi berstatus solusi KANDIDAT**. **Bacaan jujur atas besarnya:** hampir seluruh perbaikan (+0,115 dari +0,120) berasal dari melatih dengan salinan terkompresi (A1 = B1-gaya), bukan dari suku konsistensi (+0,004). Yang didukung data: *melatih ReStraV dengan pasangan asli-vs-terkompresi memulihkan sekitar 0,12 AUROC di CRF 45*. Yang tidak didukung: bahwa konsistensi ala DCPT menambah berarti (jawaban atas catatan `[cek PDF]` di docs/13: pada ReStraV ini kontrol augmentasi-saja menjelaskan hampir semuanya). ReStraV tetap jauh di bawah satu frame (CRF 45: 0,751 vs 0,851).
+
+## 8. Batasan hasil ini
+- Data uji 418 pasangan sudah pernah dilihat (docs/10–12); latih hanya dua generator, satu generator uji lintas (Veo3); resolusi 256 px; CRF 45 pada 256 px adalah kompresi yang sangat berat dan tidak sebanding langsung dengan H1 ComGenVid. Status "kandidat"; konfirmasi butuh generator/dataset lain.
+- CI bootstrap hanya mengacak pasangan uji; tidak mencakup variasi pelatihan (skor adalah rata-rata 5 seed, yaitu ansambel) dan perbandingan A1 vs A2 berpasangan, sehingga CI P1 sempit tidak berarti efeknya stabil antar seed (variasi antar seed tidak dinilai).
+- λ hanya tiga nilai; satu kali jalan; tidak ada percobaan tambahan setelah melihat hasil.
+- "Solusi" di sini berarti pemulihan sebagian pada satu pengaturan sintetis, bukan klaim ketahanan umum.
