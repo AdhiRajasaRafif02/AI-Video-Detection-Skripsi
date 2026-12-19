@@ -127,3 +127,6 @@ Lihat tabel kronologi di `docs/00_KONTEKS_DAN_PROGRES.md` Bagian 4. Ringkasnya: 
 
 ## 19 Desember 2026 (malam) — Putaran 2 brainstorming dengan ChatGPT (docs/17)
 - Mahasiswa ingin Claude dan ChatGPT menuntaskan masalah bersama; eksperimen hasil brainstorming baru dijalankan setelah Claude yakin (tetap dengan aturan dikunci di muka). Pesan putaran 2 disiapkan di `docs/17`; jawabannya akan dibawa mahasiswa.
+
+## 19 Desember 2026 (malam) — Paket kontrol A dan uji blok B (docs/18)
+- Atas arahan mahasiswa ("sampai Claude pede, jalankan"), dijalankan dua paket dengan aturan dikunci di muka (docs/18): paket A (kontrol pada fitur tersimpan; reproduksi docs/14 lulus) dan paket B (konfirmatori pada blok klip yang belum dipakai, 294 pasangan uji). Hasil B: penurunan ReStraV (−0,204 di CRF 45), pemulihan oleh data terkompresi (+0,113), dan ReStraV tetap di bawah satu frame (−0,099) **terkonfirmasi** dalam protokol ini; konsistensi tidak menambah (+0,0014, melintasi nol); tidak ada kandidat lain yang terbukti; satu frame ikut turun (−0,07). Transfer antar-generator ReStraV lemah (paket A, deskriptif). Belum ada keputusan dosen; semua tetap usulan/eksploratif sampai bimbingan.

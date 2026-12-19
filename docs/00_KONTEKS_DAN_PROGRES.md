@@ -532,3 +532,7 @@ Setelah ComGenVid terbukti terpisah oleh tampilan satu frame (≈ 0,99) dan meta
 
 ## 23. Pembaruan 19 Desember 2026 (malam): tanggapan atas brainstorming eksternal (docs/16)
 - Jawaban ChatGPT atas ringkasan docs/15 diperiksa: kerangka (ReStraV + augmentasi kompresi + audit + kontrol satu frame) cocok dengan docs/11–14; kontrol multi-frame tanpa urutan dan transfer antar-generator dalam subset adalah tambahan murah yang belum dijalankan. Keterbatasan yang diakui: tidak ada sumber uji tak-terlihat di DecepTIV, CI sedikit optimistis karena klip berurutan berkorelasi, penyetelan tidak simetris. Belum ada eksperimen baru.
+
+## 24. Pembaruan 19 Desember 2026 (malam): paket kontrol A dan uji blok B (docs/18)
+- Paket A (fitur tersimpan, eksploratif): reproduksi docs/14 lulus; rata-rata 24 frame hanya ≈ +0,013; kontrol paparan menunjukkan keuntungan augmentasi bukan artefak paparan (A1s − A0 +0,113); bootstrap blok melebarkan CI tanpa mengubah kesimpulan; transfer antar-generator ReStraV ≈ acak sampai 0,67 vs satu frame 0,76–0,82.
+- Paket B (konfirmatori, blok klip belum dipakai; 294 pasangan uji, 23 rantai): PB1, PB2, PB3 terkonfirmasi (lihat `docs/18` §7). Konsistensi tidak terbukti. Solusi yang didukung data tetap: latih dengan salinan terkompresi. Satu frame masih jauh lebih kuat dan tidak punya solusi kompresi. Batas: bukan eksternal, dua generator, tiga topik, 256 px, unit bootstrap kecil.
