@@ -56,6 +56,7 @@ File ini dibaca otomatis oleh Claude Code setiap sesi. Isinya ringkasan status t
 | `docs/12_pra_registrasi_transfer_CRF0_ke_CRF35_2026-12-19.md` | Pra-registrasi uji transfer latih CRF 0 → uji CRF 35 di DecepTIV seragam, dan hasilnya (§6) |
 | `docs/13_literatur_solusi_kompresi_dan_celah_2026-12-19.md` | Literatur solusi ketahanan kompresi (DCPT, VINA, CAFRL, RPG, Punctum, RA-Bench) dengan lokasi, celah (bukan klaim "pertama"), usulan arah, peringatan dari data sendiri |
 | `docs/14_pra_registrasi_konsistensi_berpasangan_2026-12-19.md` | Pra-registrasi uji konsistensi berpasangan ReStraV (kontrol augmentasi-saja, uji CRF 45 tak terlihat) dan hasilnya (§7), batasan (§8) |
+| `docs/15_ringkasan_untuk_brainstorming_eksternal_2026-12-19.md` | Ringkasan mandiri tanpa data pribadi untuk ditempel ke AI eksternal (brainstorming); jawabannya wajib diverifikasi (rujukan, kecocokan dengan docs/11–14) sebelum dipakai |
 | `referensi/daftar_referensi.md` | Daftar paper dengan tautan dan catatan relevansi |
 | `eksperimen/restrav_reproduksi/` | Kode ReStraV resmi (`upstream/`) + versi lokal untuk ComGenVid: `restrav_lokal.py`, `ekstrak_fitur.py`, `train_lokal.py`, protokol B0 (`buat_split.py`, `train_b0.py`, `uji_b0.py`, `split/`), `PERUBAHAN.md`, dan `HASIL.md` (catatan setiap run) |
 | `eksperimen/persiapan_data/` | `unduh_comgenvid.py` |

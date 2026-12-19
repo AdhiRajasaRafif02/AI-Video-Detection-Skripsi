@@ -118,3 +118,6 @@ Lihat tabel kronologi di `docs/00_KONTEKS_DAN_PROGRES.md` Bagian 4. Ringkasnya: 
 
 ## 19 Desember 2026 (sore) — Pilihan berbasis codec dibaca (docs/13 §7)
 - Tiga paper (CoDe 2611.22996, VAE Rhythm 2611.21114, Phantom 2612.06432) dibaca. Hanya VAE Rhythm yang layak diuji kelayakannya sebagai pendamping; belum ada eksperimen. Temuan sampingan: ReStraV lemah di benchmark lain (50–52 AUROC di AIGVDBench pada VAE Rhythm Tabel 2).
+
+## 19 Desember 2026 (malam) — Ringkasan untuk brainstorming dengan ChatGPT (docs/15)
+- Mahasiswa meminta brainstorming dengan ChatGPT Plus miliknya; dipilih Cara A (mahasiswa menyalin ringkasan dan jawaban). Ringkasan tanpa nama/kampus, memuat angka hasil sendiri; disarankan Temporary Chat; catatan Pedoman UI §4.1 butir 8. Jawaban ChatGPT wajib diverifikasi (rujukan, kecocokan dengan docs/11–14) sebelum dipakai.
