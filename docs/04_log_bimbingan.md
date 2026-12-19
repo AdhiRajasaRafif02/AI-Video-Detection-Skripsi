@@ -106,3 +106,6 @@ Lihat tabel kronologi di `docs/00_KONTEKS_DAN_PROGRES.md` Bagian 4. Ringkasnya: 
 ## 19 Desember 2026 (siang) — Uji transfer latih CRF 0 → uji CRF 35 (docs/12)
 - Mahasiswa menyetujui ("Ya, jalankan"). Aturan dan skrip di-commit sebelum hasil (`0d6f034`); satu kali jalan.
 - **Hasil:** dalam-gabungan B0 −0,090 [−0,118; −0,061] (turun jelas), satu frame −0,047 (turun jelas), fusi −0,049; lintas-Veo3 semua tidak konklusif. Satu frame tetap jauh di atas B0 (−0,161); sinyal urutan frame bertahan (+0,085). Tidak bisa dibandingkan langsung dengan ComGenVid (CRF, resolusi, sumber, dataset berbeda); "B0 tahan CRF 35" hanya berlaku bila dilatih pada video terkompresi. Deskriptif: latih pada CRF 35 memulihkan sebagian besar penurunan B0, hipotesis B1 belum diuji terdaftar. Detail `docs/12` §6, `HASIL.md` Run 9.
+
+## 19 Desember 2026 (sore) — Literatur solusi kompresi (docs/13)
+- Mahasiswa menegaskan arah: metode untuk mendeteksi video AI dan video AI terkompresi, dengan solusi bila hasil kurang, harus ada referensi paper dan belum pernah dilakukan. Asisten mencari dan membaca karya terdekat (DCPT, VINA, CAFRL, RPG, Punctum, RA-Bench); celah tercatat sebagai "dalam pencarian ini tidak ditemukan", bukan klaim pertama. Usulan arah dan peringatan (ruang perbaikan kecil pada satu frame di CRF 35) di `docs/13`; belum disetujui.
