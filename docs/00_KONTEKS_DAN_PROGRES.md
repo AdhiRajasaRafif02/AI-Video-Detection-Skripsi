@@ -526,3 +526,6 @@ Setelah ComGenVid terbukti terpisah oleh tampilan satu frame (≈ 0,99) dan meta
 
 ## 21. Pembaruan 19 Desember 2026 (siang): uji konsistensi berpasangan, CRF 45 (docs/14)
 - Hasil nyata (aturan dikunci `1459129`): ReStraV bersih turun jelas di CRF 45 (−0,204). Pelatihan dengan pasangan asli-vs-terkompresi memulihkan ≈ +0,12; kontrol augmentasi-saja menjelaskan hampir semuanya (konsistensi +0,0045). ReStraV tidak melampaui satu frame. Solusi yang didukung data: latih dengan salinan terkompresi (B1-gaya, rujukan CAFRL/VINA); konsistensi ala DCPT tidak terbukti menambah berarti pada ReStraV. Status kandidat; batasan di docs/14 §8. Jejak keputusan lama tidak dihapus.
+
+## 22. Pembaruan 19 Desember 2026 (sore): pilihan berbasis codec dibaca (docs/13 §7)
+- CoDe (2611.22996), VAE Rhythm (2611.21114), Phantom (2612.06432) dibaca. Tidak ada yang cocok sebagai metode utama (sinyal bitstream terhapus oleh encode biasa; detektor vektor gerak rapuh terhadap pengaturan encoder; VAE Rhythm melemah pada kompresi kuat dan butuh resolusi/fps asli). VAE Rhythm hanya kandidat uji kelayakan pendamping setelah bimbingan, dengan gerbang di docs/13 §7. Bukti independen: ReStraV lemah di benchmark lain, probe linear CLIP kuat (protokol bukan asli); dibawa sebagai peringatan di docs/08 §12. Belum ada eksperimen.

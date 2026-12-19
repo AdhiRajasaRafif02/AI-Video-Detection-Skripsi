@@ -186,4 +186,4 @@ Status: ringkasan hasil nyata dan keputusan yang diminta. Semua usulan di bawah 
 - Semua hasil DecepTIV berstatus **kandidat**: data uji 418 pasangan sudah pernah dilihat, satu generator uji lintas (Veo3), 256 px, CRF 45 sangat berat dan tidak sebanding langsung dengan H1 ComGenVid; CI hanya mengacak pasangan uji (tidak mencakup variasi antar seed). Biaya pada video bersih ≈ −0,02.
 - Projector (P3) belum pernah diuji sebagai model terlatih; hasil `docs/09` menunjukkan model yang membaca lintasan CLS mendapat 0,995 karena tampilan, bukan gerak (klaim dicabut).
 - Seminar proposal membahas rencana, bukan hasil (menurut mahasiswa); rencana yang koheren: masalah terukur (−0,090 di CRF 35, −0,204 di CRF 45), metode sadar-kompresi, rujukan, pembanding satu frame.
-
+- Bukti independen (literatur, bukan data kita): ReStraV 48–52 AUROC pada AIGVDBench (VAE Rhythm Tabel 2) dan 0,65 vs 0,96 untuk probe linear CLIP (Phantom Tabel 1); protokol keduanya bukan sampling asli ReStraV (`docs/13` §7). Penguji yang membaca literatur 2026 dapat mengangkatnya; relevan untuk keputusan nomor 1.
