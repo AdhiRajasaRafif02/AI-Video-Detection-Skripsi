@@ -115,3 +115,6 @@ Lihat tabel kronologi di `docs/00_KONTEKS_DAN_PROGRES.md` Bagian 4. Ringkasnya: 
 
 ## 19 Desember 2026 (sore) — Bahan bimbingan diperbarui
 - `docs/08` §12 menggantikan §11 (usang): hasil terukur sampai docs/14, lima keputusan untuk dosen (ReStraV tetap utama atau tidak, bingkai solusi, dataset, grid CRF, aturan AI/judul), dan peringatan penguji. Bimbingan berikutnya: minggu depan.
+
+## 19 Desember 2026 (sore) — Pilihan berbasis codec dibaca (docs/13 §7)
+- Tiga paper (CoDe 2611.22996, VAE Rhythm 2611.21114, Phantom 2612.06432) dibaca. Hanya VAE Rhythm yang layak diuji kelayakannya sebagai pendamping; belum ada eksperimen. Temuan sampingan: ReStraV lemah di benchmark lain (50–52 AUROC di AIGVDBench pada VAE Rhythm Tabel 2).
